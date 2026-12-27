@@ -1,159 +1,300 @@
+/* ==========================================================================
+   JOEL HELGSTRAND — SINGLE-PAGE PORTFOLIO STYLESHEET
+   --------------------------------------------------------------------------
+   Sections:
+   1. Theme Variables & Base Reset
+   2. Animated Background SVG Blobs (Preserved Original Animation)
+   3. Navigation Bar (Desktop Top Bar + Mobile Bottom Bar)
+   4. Shared Section Layout, Typography & Buttons
+   5. Home / Introduction Section (#home)
+   6. Portfolio Section (#portfolio) — Controls & Quick-Jump Index
+   7. Full-Visibility Case Study Entries (For Large Game, UX & IxD Projects)
+   8. Contact Section (#contact) & Footer
+   9. Responsive Media Queries (Tablet, Mobile, Small Phones)
+   10. Accessibility & Reduced Motion
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. THEME VARIABLES & BASE RESET
+   Adjust brand colors, typography, or layout widths here.
+   ========================================================================== */
 :root {
-    --theme-color: rgb(255, 255, 0); /*rgb(255, 255, 0)*/
+    /* Core brand palette */
+    --theme-color: rgb(255, 255, 0);          /* Signature electric yellow */
+    --theme-color-dim: rgba(255, 255, 0, 0.28);
+    --theme-color-faint: rgba(255, 255, 0, 0.07);
+    --bg-color: #000000;                      /* Pure black canvas */
+    --surface-color: #0b0b0b;                 /* Elevated dark panel surface */
+    --surface-hover: #121212;                 /* Subtle lift on hover */
+    --border-subtle: rgba(255, 255, 255, 0.14);
+    --text-primary: #ffffff;
+    --text-secondary: #c2c2c2;
+    --text-muted: #828282;
+
+    /* Typography */
+    --font-mono: 'Roboto Mono', monospace, sans-serif;
+    --font-sans: 'Roboto', sans-serif;
+
+    /* SVG blob line-draw animation settings */
     --delay: 0ms;
     --duration: 6000ms;
     --dasharray: 1000;
     --revDasharray: 1000;
-    --path: path('M -86 345 C -87 924 22 299 140 394 C 215 459 242 374 336 419 c 63 -32 159 55 149 -101 C 330 134 411 121 367 48 c -34 -104 -40 37 -78 64 C 266 129 268 163 246 201 c -20 31 -89 19 -105 -21 C 114 112 88 178 50 137 c -26 -25 -68 5 -74.7 69.8 c -7.3 60.2 -64 48.8 -136.3 108.2 z');
+
+    /* Layout measurements */
+    --nav-height: 64px;
+    --container-max: 1140px;
+    --gutter: clamp(1.25rem, 6vw, 4.5rem);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-color);
+    /* Keeps horizontal alignment consistent across scrollable pages */
+    scrollbar-gutter: stable;
+    /* Prevents decorative SVGs from ever causing horizontal scrolling */
+    overflow-x: clip;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: clip;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+/* Visible keyboard focus ring in signature yellow */
+:focus-visible {
+    outline: 2px dashed var(--theme-color);
+    outline-offset: 4px;
+}
+
+/* Screen-reader / keyboard skip link */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--theme-color);
+    color: #000000;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    padding: 0.75rem 1.25rem;
+    z-index: 200;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
 }
 
 
+/* ==========================================================================
+   2. ANIMATED BACKGROUND SVG BLOBS
+   Preserves the original 4 staggered yellow contour line animations at their
+   full, natural aspect ratio (just like the original site), placed directly
+   BELOW the hero section so the waves never cross behind hero text.
+   ========================================================================== */
+.bg-blobs {
+    position: relative;
+    /* Full-bleed across the entire viewport width, even inside .page-content */
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    /* Scales naturally with viewport width to fit the full wave + 4 staggers */
+    --blob-step: clamp(26px, 5.2vw, 75px);
+    height: calc(46vw + (var(--blob-step) * 3));
+    max-height: 820px;
+    min-height: 240px;
+    /* Tucks the wave crest tightly under the hero intro */
+    margin-top: clamp(-120px, -8.5vw, -36px);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
 
-svg {
+.bg-blobs svg {
     width: 100%;
+    height: auto;
+    display: block;
+}
+
+.blob,
+.blob2,
+.blob3,
+.blob4 {
+    position: absolute;
+    left: 0;
+    width: 100%;
+}
+
+/* Original 75px desktop vertical stagger (scales proportionally on smaller screens) */
+.blob  { top: 0; }
+.blob2 { top: var(--blob-step); }
+.blob3 { top: calc(var(--blob-step) * 2); }
+.blob4 { top: calc(var(--blob-step) * 3); }
+
+.bg-blobs--subtle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    margin-left: 0;
+    margin-top: 0;
+    height: 100%;
+    max-height: none;
+    opacity: 0.45;
 }
 
 .path1 {
     stroke-dasharray: var(--dasharray);
     stroke-dashoffset: var(--dasharray);
-    animation: draw 6s linear backwards ;
-
+    animation: draw 6s linear backwards;
 }
 
 .path2 {
     stroke-dasharray: var(--dasharray);
     stroke-dashoffset: var(--dasharray);
-    animation: draw 8s linear backwards ;
-
+    animation: draw 8s linear backwards;
 }
 
 .path3 {
     stroke-dasharray: var(--dasharray);
     stroke-dashoffset: var(--dasharray);
-    animation: draw 4s linear backwards ;
-
+    animation: draw 4s linear backwards;
 }
 
 .path4 {
     stroke-dasharray: var(--dasharray);
     stroke-dashoffset: var(--dasharray);
-    animation: draw 7s linear backwards ;
-
+    animation: draw 7s linear backwards;
 }
-
 
 @keyframes draw {
     0% {
-      stroke-dashoffset: 130;
+        stroke-dashoffset: 130;
     }
-  }
-
-
-body {
-    background-color: rgb(0, 0, 0);
-    margin: 0;
-    color: white;
-    height: 4000px;
 }
 
+
+/* ==========================================================================
+   3. NAVIGATION BAR
+   Matches the original navbar layout, 13pt Roboto Mono font, 50px signature
+   logo, yellow slide-fill hover, and dashed active underline; docks to the
+   bottom on small smartphones.
+   ========================================================================== */
 .navbox {
-    margin: 0;
-    background-color: rgba(0, 0, 0, 0.875);
     position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 60px;
-}
-
-.blob {
-    position: absolute;
-    top: -150px;
-    left: 0;
-    width: 100%;
-    z-index: -1;
-
-}
-
-.blob2 {
-    position: absolute;
-
-    top: -75px;
-    left: 0;
-    width: 100%;
-    z-index: -1;
-
-}
-
-.blob3 {
-    position: absolute;
-    top: 0px;
-    left: 0;
-    width: 100%;
-    z-index: -1;
-
-}
-
-.blob4 {
-    position: absolute;
-    top: 75px;
-    left: 0;
-    width: 100%;
-    z-index: -1;
-
-}
-
-.spacer {
-    height: 0px;
+    background-color: rgba(0, 0, 0, 0.875);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
 }
 
 .navbar {
-    /* background-color: rgb(163, 163, 163); */
-
+    width: 100%;
+    height: 60px;
+    padding: 0 clamp(0.5rem, 2vw, 1.5rem);
     display: flex;
     flex-direction: row;
-    height: 60px;
-
+    align-items: center;
+    justify-content: space-between;
 }
 
 .logospace {
     width: 50%;
     height: 100%;
-    /* background-color: rgb(59, 59, 59); */
+    display: flex;
+    align-items: center;
+}
+
+.logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
 }
 
 .logo {
     height: 50px;
     margin: 5px;
+    width: auto;
+    transition: transform 0.2s ease-out;
+}
+
+.logo-link:hover .logo {
+    transform: scale(1.04);
 }
 
 .nav {
     display: flex;
     flex-direction: row;
-    height: 100%;
+    align-items: center;
     justify-content: space-evenly;
     width: 50%;
+    height: 100%;
 }
 
 .button {
-    /* box */
-    /* background-color: rgb(39, 39, 39);  */
+    display: inline-flex;
+    align-items: center;
     height: 60px;
     padding-left: 10px;
     padding-right: 10px;
-
-
-    /* button-text */
     text-decoration: none;
     font-family: 'Roboto Mono', monospace, sans-serif;
 }
 
-.button-select {
-
-    font-weight: bold;
-
+/* Signature yellow slide-fill hover effect (exact original 13pt styling) */
+.button-text {
+    color: var(--theme-color);
+    font-family: 'Roboto Mono', monospace, sans-serif;
+    font-size: 13pt;
+    font-weight: 400;
+    padding: 5px 10px;
+    margin: 0;
+    white-space: nowrap;
+    box-shadow: inset 0 0 0 0 var(--theme-color);
+    transition: ease-out 0.2s;
 }
 
+.button:hover .button-text,
+.button:focus-visible .button-text {
+    color: #000000;
+    box-shadow: inset 150px 0 0 0 var(--theme-color);
+}
 
-.button-select:after {
+/* Active section indicator: original bold text + dashed underline */
+.button-select {
+    font-weight: bold;
+}
+
+.button-select::after {
     content: "\a0";
     display: block;
     line-height: 0px;
@@ -161,446 +302,834 @@ body {
     border: 1px dashed;
 }
 
-.button-text {
-
-    box-sizing: border-box;
-    -moz-box-sizing: border-box;
-    -webkit-box-sizing: border-box;
-
-    color: var(--theme-color);
-    ;
-    font-size: 13pt;
-
-
-    /* hover effect */
-    padding: 5px 10px 5px 10px;
-    margin-top: 12.5px;
-    box-shadow: inset 0 0 0 0 var(--theme-color);
-    ;
-    transition: ease-out 0.2s;
+/* Mobile-only top signature strip (hidden on desktop/tablet) */
+.mobile-brand {
+    display: none;
 }
 
-.button-text:hover {
-    color: black;
-    box-shadow: inset 125px 0 0 0 var(--theme-color);
-    ;
 
-}
-
-.empty-space {
-    height: 200px;
+/* ==========================================================================
+   4. SHARED SECTION LAYOUT, TYPOGRAPHY & BUTTONS
+   ========================================================================== */
+.page-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
     width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: calc(var(--nav-height) + clamp(2rem, 5vw, 4rem)) var(--gutter) clamp(4rem, 8vw, 6rem);
 }
 
-.introbox {
-    display: flex;
-    flex-direction: row;
-    /*background-color: rgb(100, 0, 0);*/
-    height: 1500px;
-    margin: 0 15vw 0 15vw;
+/* Ensures anchor jumps (#home, #portfolio, #contact) stop cleanly below the navbar */
+.page-section {
+    scroll-margin-top: calc(var(--nav-height) + 24px);
 }
 
-.introbox2 {
-    display: flex;
-    flex-direction: row;
-    /*background-color: rgb(100, 0, 0);*/
-    height: 1500px;
-    margin: -5vw 15vw 0 15vw;
+.section-divider {
+    margin-top: clamp(1rem, 3vw, 2.5rem);
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    border-top: 1px dashed var(--theme-color-dim);
 }
 
-.morebox {
-    display: flex;
-    flex-direction: row;
-    /*background-color: rgb(100, 0, 0);*/
-    height: 1500px;
-    margin: -800px 15vw 0 15vw;
-}
-
-.titlebox {
-    /*background-color: rgb(0, 100, 0);*/
-    display: flex;
-    flex-direction: column;
-    width: 50%;
-
-}
-
-.titlebox2 {
-    /*background-color: rgb(22, 57, 25);*/
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-
-}
-
+/* Matches the original 50pt Roboto Mono Thin (100) display title, scaling smoothly on smaller screens */
 .title {
     font-family: 'Roboto Mono', monospace, sans-serif;
     font-weight: 100;
-    font-size: 50pt;
-    margin-bottom: 25px;
+    font-size: clamp(32pt, 5.2vw, 50pt);
+    line-height: 1.15;
+    margin: 0 0 25px 0;
+    color: var(--text-primary);
+}
+
+.section-title {
+    font-family: 'Roboto Mono', monospace, sans-serif;
+    font-weight: 100;
+    font-size: clamp(24pt, 4.2vw, 40pt);
+    line-height: 1.15;
+    margin: 0 0 0.7rem 0;
+    color: var(--text-primary);
 }
 
 .subtitle {
     font-family: 'Roboto Mono', monospace, sans-serif;
     color: var(--theme-color);
-    ;
     font-weight: 300;
-    margin-top: 0;
-
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    line-height: 1.4;
+    margin: 0 0 1.25rem 0;
 }
 
+.lead-text {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: clamp(1rem, 1.35vw, 1.12rem);
+    color: var(--text-secondary);
+    max-width: 60ch;
+    margin: 0;
+}
+
+/* Shared CTA button with the same yellow slide-fill hover as the navbar */
+.cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    color: var(--theme-color);
+    text-decoration: none;
+    padding: 0.72rem 1.2rem;
+    border: 1px dashed var(--theme-color);
+    background-color: rgba(0, 0, 0, 0.78);
+    box-shadow: inset 0 0 0 0 var(--theme-color);
+    transition: color 0.22s ease-out, box-shadow 0.25s ease-out;
+}
+
+.cta-link:hover,
+.cta-link:focus-visible {
+    color: #000000;
+    box-shadow: inset 420px 0 0 0 var(--theme-color);
+}
+
+.cta-link__arrow {
+    transition: transform 0.2s ease-out;
+}
+
+.cta-link:hover .cta-link__arrow {
+    transform: translateX(4px);
+}
+
+
+/* ==========================================================================
+   5. HOME / INTRODUCTION SECTION (#home)
+   ========================================================================== */
+.introbox {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding: clamp(0.5rem, 2vw, 1.5rem) 0 0;
+}
+
+.titlebox {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Compact education / background list in the hero */
+.credentials-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.35rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: clamp(0.8rem, 1.05vw, 0.9rem);
+    color: var(--text-secondary);
+}
+
+.credentials-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+}
+
+.credentials-list__marker {
+    color: var(--theme-color);
+    flex-shrink: 0;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 2rem;
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* Avatar keeping the signature dashed yellow bottom border */
 .imagebox {
-    width: 30vw;
-    height: 30vw;
+    width: min(100%, 350px);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     border-bottom: 5px dashed var(--theme-color);
-    /*background-color: rgb(0, 0, 100)*/
-    ;
+    background-color: rgba(255, 255, 255, 0.03);
 }
 
-/*
-font-family: 'Roboto', sans-serif;
-font-family: 'Roboto Mono', monospace, sans-serif;
-*/
 
-/* @media only screen and (max-width: 1080px) {
-    
-} */
+/* ==========================================================================
+   6. PORTFOLIO SECTION (#portfolio) — CONTROLS & QUICK-JUMP INDEX
+   Lets visitors scan every project immediately, filter by discipline, or
+   jump straight to a specific project without hiding anything behind clicks.
+   Tucked slightly upward into the bottom of .bg-blobs so the waves flow
+   tightly from the intro straight into the Portfolio heading.
+   ========================================================================== */
+.portfolio-section {
+    position: relative;
+    z-index: 2;
+    margin-top: clamp(-180px, -13vw, -48px);
+    padding-top: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.portfolio-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Filter bar + project count */
+.portfolio-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px dashed var(--theme-color-dim);
+}
+
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 0 var(--theme-color);
+    transition: color 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.22s ease-out;
+}
+
+.filter-btn:hover {
+    color: #000000;
+    border-color: var(--theme-color);
+    box-shadow: inset 220px 0 0 0 var(--theme-color);
+}
+
+.filter-btn.is-active {
+    color: #000000;
+    background-color: var(--theme-color);
+    border-color: var(--theme-color);
+    font-weight: 700;
+}
+
+.project-count {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Quick-jump index row so visitors can scan all projects at a glance */
+.project-index-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1.25rem 0 clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.index-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.4rem 0.75rem;
+    background-color: rgba(11, 11, 11, 0.85);
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.2s ease-out, color 0.2s ease-out;
+}
+
+.index-pill:hover,
+.index-pill:focus-visible {
+    border-color: var(--theme-color);
+    color: var(--text-primary);
+}
+
+.index-pill__num {
+    color: var(--theme-color);
+    font-weight: 700;
+}
 
 
-@media only screen and (max-device-width: 480px) {
-    /* write smartphone styles here */
-    /*  body {
-        background-color: blue;
-    } */
+/* ==========================================================================
+   7. FULL-VISIBILITY CASE STUDY ENTRIES
+   Each project is displayed completely on the page — no modal or click-through
+   needed. Tailored for large UX, IxD, and Game Design projects with visuals,
+   metadata, structured design breakdown, and optional external links.
+   ========================================================================== */
+.case-study-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3rem, 6vw, 5rem);
+}
 
-    .blob {
-        top: -175px;
+.case-study {
+    background-color: rgba(11, 11, 11, 0.92);
+    border: 1px solid var(--border-subtle);
+    border-bottom: 5px dashed var(--theme-color);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    scroll-margin-top: calc(var(--nav-height) + 24px);
+    transition: border-color 0.25s ease-out;
+}
+
+.case-study:hover {
+    border-color: rgba(255, 255, 0, 0.35);
+}
+
+/* Hidden when filtered out by category */
+.case-study.is-hidden {
+    display: none;
+}
+
+/* Case study top header: index + discipline + year + title + tagline */
+.case-study__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1.75rem;
+}
+
+.case-study__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.case-study__num {
+    color: #000000;
+    background-color: var(--theme-color);
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+}
+
+.case-study__category {
+    color: var(--theme-color);
+}
+
+.case-study__year {
+    color: var(--text-muted);
+}
+
+.case-study__title {
+    font-family: var(--font-mono);
+    font-weight: 100;
+    font-size: clamp(1.85rem, 4vw, 2.95rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0.15rem 0 0;
+    color: var(--text-primary);
+}
+
+.case-study__tagline {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: clamp(1rem, 1.45vw, 1.18rem);
+    color: var(--text-secondary);
+    max-width: 68ch;
+    margin: 0;
+}
+
+/* Project specs strip: Role, Context/Team, Timeline, Tools */
+.case-study__specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 1rem 1.5rem;
+    padding: 1.15rem 0;
+    margin-bottom: 2rem;
+    border-top: 1px dashed var(--theme-color-dim);
+    border-bottom: 1px dashed var(--theme-color-dim);
+}
+
+.spec-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--theme-color);
+    margin-bottom: 0.25rem;
+}
+
+.spec-value {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    color: var(--text-primary);
+}
+
+/* Visual gallery: 1 full-width primary hero frame + 2 supporting frames below */
+.case-study__gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.85rem, 2vw, 1.35rem);
+    margin-bottom: 2.25rem;
+}
+
+.media-frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+    background-color: #060606;
+    border: 1px solid var(--border-subtle);
+    margin: 0;
+}
+
+.media-frame--hero {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+}
+
+.media-frame img,
+.media-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.media-caption {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    padding: 0.55rem 0.8rem;
+    background-color: #080808;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Obvious wireframe placeholder matching Joel's yellow-line aesthetic */
+.placeholder-media {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    text-align: center;
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 0, 0.03),
+            rgba(255, 255, 0, 0.03) 10px,
+            transparent 10px,
+            transparent 20px
+        ),
+        #070707;
+}
+
+.placeholder-media__badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #000000;
+    background-color: var(--theme-color);
+    padding: 0.2rem 0.6rem;
+    font-weight: 700;
+}
+
+.placeholder-media__title {
+    font-family: var(--font-mono);
+    font-size: clamp(0.85rem, 1.3vw, 1rem);
+    color: var(--text-secondary);
+    margin: 0.2rem 0 0;
+}
+
+.placeholder-media__hint {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: 42ch;
+}
+
+/* Structured storytelling grid: Challenge / Process / Outcome */
+.case-study__story {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    margin-bottom: 1.75rem;
+}
+
+.story-block {
+    border-left: 2px dashed var(--theme-color-dim);
+    padding-left: 1rem;
+}
+
+.story-block__heading {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--theme-color);
+    margin: 0 0 0.6rem;
+}
+
+.story-block p {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Tags & optional external links at the bottom of a case study */
+.case-study__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.project-tags li {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 0.22rem 0.55rem;
+}
+
+.case-study__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.text-action {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--theme-color);
+    text-decoration: none;
+    padding: 0.35rem 0.65rem;
+    border: 1px dashed var(--theme-color-dim);
+    box-shadow: inset 0 0 0 0 var(--theme-color);
+    transition: color 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.22s ease-out;
+}
+
+.text-action:hover,
+.text-action:focus-visible {
+    color: #000000;
+    border-color: var(--theme-color);
+    box-shadow: inset 260px 0 0 0 var(--theme-color);
+}
+
+/* Dashed "Add Next Project" reminder slot at the bottom of the portfolio */
+.add-project-slot {
+    border: 2px dashed var(--theme-color-dim);
+    background-color: rgba(255, 255, 0, 0.02);
+    padding: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    transition: border-color 0.2s ease-out, background-color 0.2s ease-out;
+}
+
+.add-project-slot:hover {
+    border-color: var(--theme-color);
+    background-color: var(--theme-color-faint);
+}
+
+.add-slot-icon {
+    font-family: var(--font-mono);
+    font-size: 2.25rem;
+    font-weight: 100;
+    color: var(--theme-color);
+    line-height: 1;
+}
+
+.add-slot-title {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.add-slot-text {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    max-width: 48ch;
+    margin: 0;
+}
+
+/* Subtle progressive scroll-reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   8. CONTACT SECTION (#contact), PLAYGROUND PANEL & FOOTER
+   ========================================================================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    margin-top: 2rem;
+    align-items: start;
+}
+
+.placeholder-panel {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background-color: rgba(11, 11, 11, 0.92);
+    border: 1px solid var(--border-subtle);
+    border-bottom: 4px dashed var(--theme-color);
+}
+
+.placeholder-panel p {
+    margin: 0 0 1rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+.placeholder-panel p:last-child {
+    margin-bottom: 0;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+}
+
+.contact-meta-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.site-footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem var(--gutter);
+    margin-top: auto;
+}
+
+.site-footer__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.site-footer__accent {
+    color: var(--theme-color);
+}
+
+
+/* ==========================================================================
+   9. RESPONSIVE MEDIA QUERIES
+   Modern viewport-based breakpoints for laptops, tablets, and phones.
+   ========================================================================== */
+
+/* Tablet & smaller laptops (<= 960px) */
+@media screen and (max-width: 960px) {
+    .introbox,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 2.25rem;
     }
 
-    .blob2 {
-        top: -100px;
-
-    }
-
-    .blob3 {
-        top: -25px;
-
-    }
-
-    .blob4 {
-        top: 50px;
-    }
-
-    .navbox {
-        position: fixed;
-        margin: auto;
-        bottom: 0px;
-    }
-
-    .logospace {
-        width: 0%;
-        height: 0%;
-        /* background-color: rgb(59, 59, 59); */
-    }
-
-    .logo {
-        height: 0%;
-        margin: 0%;
-
-    }
-
-    .nav {
-        display: flex;
-        flex-direction: row;
-        height: 100%;
-        justify-content: space-around;
-        width: 100%;
-    }
-
-
-    .button {
-        /* box */
-        /* background-color: rgb(39, 39, 39);  */
-        height: 60px;
-        padding-left: 0px;
-        padding-right: 0px;
-
-    }
-
-    .button-text {
-        font-size: 12pt;
-
-    }
-
-    .empty-space {
-        height: 70px;
-        width: 100%;
-    }
-
-    .introbox {
-        display: flex;
-        flex-direction: column;
-        /*background-color: rgb(0, 0, 0);*/
-        height: 1500px;
-        margin: 50vw 3vw 0 3vw;
-
-    }
-
-    .titlebox {
-        /*background-color: rgb(0, 0, 0);*/
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-
-    }
-
-    .title {
-        font-family: 'Roboto Mono', monospace, sans-serif;
-        font-weight: 100;
-        font-size: 40pt;
-        margin-bottom: 25px;
-    }
-
-    .subtitle {
-        font-family: 'Roboto Mono', monospace, sans-serif;
-        color: var(--theme-color);
-        ;
-        font-weight: 300;
-        margin-top: 0;
-
+    .hero-visual {
+        justify-content: flex-start;
     }
 
     .imagebox {
-        width: 50vw;
-        height: 50vw;
-        border-bottom: 5px dashed var(--theme-color);
+        width: min(100%, 280px);
+    }
 
-        margin-left: auto;
-        margin-top: -350px;
+    .case-study__story {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
     }
 }
 
-@media only screen and (max-device-width: 768px) {
-    /* tablets in portrait mode */
-    /*  body {
-        background-color: blue;
-    } */
-
-    .blob {
-        top: -175px;
+/* Smartphones & compact portrait viewports (<= 640px)
+   Moves navigation to the bottom for easy thumb reach while showing the
+   signature logo cleanly at the top of the page. */
+@media screen and (max-width: 640px) {
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        position: relative;
+        z-index: 10;
+        padding: 1rem var(--gutter) 0;
     }
 
-    .blob2 {
-        top: -100px;
-
-    }
-
-    .blob3 {
-        top: -25px;
-
-    }
-
-    .blob4 {
-        top: 50px;
+    .mobile-brand .logo {
+        height: 38px;
     }
 
     .navbox {
-        position: fixed;
-        margin: auto;
-        bottom: 0px;
+        top: auto;
+        bottom: 0;
+        height: calc(60px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        border-bottom: none;
+        border-top: 1px dashed var(--theme-color-dim);
+    }
+
+    .navbar {
+        padding: 0 0.75rem;
+        justify-content: center;
     }
 
     .logospace {
-        width: 0%;
-        height: 0%;
-        /* background-color: rgb(59, 59, 59); */
-    }
-
-    .logo {
-        height: 0%;
-        margin: 0%;
-
+        display: none;
     }
 
     .nav {
-        display: flex;
-        flex-direction: row;
-        height: 100%;
-        justify-content: space-around;
         width: 100%;
+        justify-content: space-around;
+        gap: 0.25rem;
     }
 
-
     .button {
-        /* box */
-        /* background-color: rgb(39, 39, 39);  */
-        height: 60px;
-        padding-left: 0px;
-        padding-right: 0px;
-
+        padding: 0;
     }
 
     .button-text {
-        font-size: 12pt;
-
+        font-size: 0.88rem;
+        padding: 6px 10px;
     }
 
-    .empty-space {
-        height: 70px;
-        width: 100%;
+    .page-content {
+        padding-top: 2.25rem;
+        padding-bottom: 3rem;
     }
 
-    .introbox {
-        display: flex;
-        flex-direction: column;
-        /*background-color: rgb(0, 0, 0);*/
-        height: 1500px;
-        margin: 50vw 3vw 0 3vw;
-
+    .page-section,
+    .case-study {
+        scroll-margin-top: 20px;
     }
 
-    .titlebox {
-        /*background-color: rgb(0, 0, 0);*/
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-
+    .site-footer {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
     }
 
-    .title {
-        font-family: 'Roboto Mono', monospace, sans-serif;
-        font-weight: 100;
-        font-size: 40pt;
-        margin-bottom: 25px;
-    }
-
-    .subtitle {
-        font-family: 'Roboto Mono', monospace, sans-serif;
-        color: var(--theme-color);
-        ;
-        font-weight: 300;
-        margin-top: 0;
-
+    .hero-visual {
+        justify-content: center;
     }
 
     .imagebox {
-        width: 50vw;
-        height: 50vw;
-        border-bottom: 5px dashed var(--theme-color);
+        width: min(72vw, 240px);
+    }
 
-        margin-left: auto;
-        margin-top: -350px;
+    .portfolio-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Stack the 2 secondary gallery frames into 1 column on phones */
+    .case-study__gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .case-study {
+        padding: 1.35rem 1.15rem 1.65rem;
     }
 }
 
-@media only screen and (max-device-width: 1024px) {
-    /* tablets in landscape mode and smaller/older monitors */
-    /*  body {
-        background-color: blue;
-    } */
-
-    .blob {
-        top: -175px;
-    }
-
-    .blob2 {
-        top: -100px;
-
-    }
-
-    .blob3 {
-        top: -25px;
-
-    }
-
-    .blob4 {
-        top: 50px;
-    }
-
-    .navbox {
-        position: fixed;
-        margin: auto;
-        bottom: 0px;
-    }
-
-    .logospace {
-        width: 0%;
-        height: 0%;
-        /* background-color: rgb(59, 59, 59); */
-    }
-
-    .logo {
-        height: 0%;
-        margin: 0%;
-
-    }
-
-    .nav {
-        display: flex;
-        flex-direction: row;
-        height: 100%;
-        justify-content: space-around;
-        width: 100%;
-    }
-
-
-    .button {
-        /* box */
-        /* background-color: rgb(39, 39, 39);  */
-        height: 60px;
-        padding-left: 0px;
-        padding-right: 0px;
-
-    }
-
+/* Very small phones (<= 360px) */
+@media screen and (max-width: 360px) {
     .button-text {
-        font-size: 12pt;
+        font-size: 0.8rem;
+        padding: 5px 6px;
+    }
+}
 
+
+/* ==========================================================================
+   10. ACCESSIBILITY & REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 
-    .empty-space {
-        height: 70px;
-        width: 100%;
+    .path1,
+    .path2,
+    .path3,
+    .path4 {
+        animation: none;
+        stroke-dashoffset: 0;
     }
 
-    .introbox {
-        display: flex;
-        flex-direction: column;
-        /*background-color: rgb(0, 0, 0);*/
-        height: 1500px;
-        margin: 50vw 3vw 0 3vw;
-
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 
-    .titlebox {
-        /*background-color: rgb(0, 0, 0);*/
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-
-    }
-
-    .title {
-        font-family: 'Roboto Mono', monospace, sans-serif;
-        font-weight: 100;
-        font-size: 40pt;
-        margin-bottom: 25px;
-    }
-
-    .subtitle {
-        font-family: 'Roboto Mono', monospace, sans-serif;
-        color: var(--theme-color);
-        ;
-        font-weight: 300;
-        margin-top: 0;
-
-    }
-
-    .imagebox {
-        width: 50vw;
-        height: 50vw;
-        border-bottom: 5px dashed var(--theme-color);
-
-        margin-left: auto;
-        margin-top: -350px;
+    .case-study,
+    .button-text,
+    .cta-link,
+    .filter-btn,
+    .text-action {
+        transition: none;
     }
 }

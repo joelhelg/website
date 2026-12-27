@@ -4,97 +4,600 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Joel Helgstrand — Game Design Student &amp; Interaction Designer</title>
+    <meta name="description" content="Portfolio of Joel Helgstrand — M.A. Visual Game and Media Design student at the Royal Danish Academy with a B.Sc. in Interaction Design from Malmö University.">
+    <link rel="icon" type="image/png" href="img/JoelGul.png">
+
+    <!-- Main stylesheet -->
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Google Fonts: Roboto Mono (headings, UI, metadata) & Roboto (body copy) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
         rel="stylesheet">
-    <script src="script.js"></script>
 
+    <!-- Scroll-spy nav highlighting, category filter, and subtle scroll reveal -->
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-    <div class="navbox">
+    <!-- Accessibility shortcut for keyboard users -->
+    <a class="skip-link" href="#home">Skip to content</a>
+
+    <!-- Mobile-only top signature strip (desktop/tablet shows logo inside .navbox) -->
+    <div class="mobile-brand">
+        <a class="logo-link" href="#home" aria-label="Back to top — Joel Helgstrand">
+            <img class="logo" src="img/JoelGul.png" alt="Joel Helgstrand signature logo">
+        </a>
+    </div>
+
+    <!-- =====================================================================
+         NAVIGATION BAR (SINGLE-PAGE SECTION LINKS)
+         Scrolls smoothly to #home, #portfolio, and #contact on this page.
+         script.js automatically moves the dashed underline (.button-select)
+         as you scroll through each section.
+         (playground.html is kept in the repository for future use.)
+         ===================================================================== -->
+    <header class="navbox">
         <div class="navbar">
             <div class="logospace">
-                <img class="logo" src="img/JoelGul.png"></img>
+                <a class="logo-link" href="#home" aria-label="Back to top — Joel Helgstrand">
+                    <img class="logo" src="img/JoelGul.png" alt="Joel Helgstrand signature logo">
+                </a>
             </div>
-            <div class="nav">
-                <a class="button" href="index.html">
-                    <p class="button-text button-select" id="nav1">Home</p>
+            <nav class="nav" aria-label="Primary navigation">
+                <a class="button" id="nav-home" href="#home" data-section-link="home" aria-current="location">
+                    <span class="button-text button-select">Home</span>
                 </a>
-                <a class="button" id="nav2" href="portfolio.html">
-                    <p class="button-text">Portfolio</p> <!-- work? portfolio? projects? -->
+                <a class="button" id="nav-portfolio" href="#portfolio" data-section-link="portfolio">
+                    <span class="button-text">Portfolio</span>
                 </a>
-                <a class="button" id="nav3" href="playground.html">
-                    <p class="button-text">Playground</p>
+                <a class="button" id="nav-contact" href="#contact" data-section-link="contact">
+                    <span class="button-text">Contact</span>
                 </a>
-                <a class="button" id="nav4" href="contact.html">
-                    <p class="button-text">Contact</p>
-                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN SINGLE-PAGE CONTENT
+         Flow: 1. Home (Brief Intro) -> Animated SVG Wave -> 2. Portfolio -> 3. Contact
+         ===================================================================== -->
+    <main class="page-content">
+
+        <!-- =================================================================
+             SECTION 1: BRIEF INTRODUCTION (#home)
+             ================================================================= -->
+        <section class="introbox page-section" id="home" aria-labelledby="hero-title">
+            <div class="titlebox">
+                <h1 class="title" id="hero-title">Joel Helgstrand</h1>
+
+                <!-- TITLE / SUBTITLE
+                     Other options you could swap in anytime:
+                     - "Game & Interaction Design Student"
+                     - "M.A. Game Design Student · B.Sc. Interaction Design" -->
+                <p class="subtitle">Game Design Student &amp; Interaction Designer</p>
+
+                <!-- BRIEF INTRO BIO: Feel free to personalize these two sentences -->
+                <p class="lead-text">
+                    Exploring playful worlds, interactive systems, and player-centered experiences —
+                    bridging a foundation in interaction design with visual game and media design.
+                </p>
+
+                <!-- Education / Background highlights -->
+                <ul class="credentials-list" aria-label="Education and background">
+                    <li>
+                        <span class="credentials-list__marker" aria-hidden="true">//</span>
+                        <span>M.A. Visual Game &amp; Media Design &mdash; Royal Danish Academy</span>
+                    </li>
+                    <li>
+                        <span class="credentials-list__marker" aria-hidden="true">//</span>
+                        <span>B.Sc. Interaction Design &mdash; Malm&ouml; University</span>
+                    </li>
+                </ul>
+
+                <div class="hero-actions">
+                    <a class="cta-link" id="hero-cta-portfolio" href="#portfolio">
+                        <span>Explore Portfolio</span>
+                        <span class="cta-link__arrow" aria-hidden="true">&darr;</span>
+                    </a>
+                    <a class="cta-link" id="hero-cta-contact" href="#contact">
+                        <span>Get in Touch</span>
+                        <span class="cta-link__arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
             </div>
 
+            <div class="hero-visual">
+                <!-- PLACEHOLDER AVATAR: Swap img/avatar-placeholder.png with your portrait -->
+                <img class="imagebox" src="img/avatar-placeholder.png" alt="Portrait placeholder for Joel Helgstrand">
+            </div>
+        </section>
+
+        <!-- =================================================================
+             ANIMATED CONTOUR SVG WAVE BAND (Placed Below the Hero Text)
+             Preserves the original 4 staggered yellow contour animations
+             without crossing behind any hero copy.
+             ================================================================= -->
+        <div class="bg-blobs" aria-hidden="true">
+            <div class="blob">
+                <!-- This SVG is from https://codepen.io/Ali_Farooq_/pen/gKOJqx -->
+                <svg xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 112 310 143">
+                    <path class="path1" fill="none" stroke="#ffff00" stroke-width="0.5"
+                        d="M -86 345 C -87 924 22 299 140 394 C 215 459 242 374 336 419 c 63 -32 159 55 149 -101 C 330 134 411 121 367 48 c -34 -104 -40 37 -78 64 C 266 129 268 163 246 201 c -20 31 -89 19 -105 -21 C 114 112 88 178 50 137 c -26 -25 -68 5 -74.7 69.8 c -7.3 60.2 -64 48.8 -136.3 108.2 z" />
+                </svg>
+            </div>
+            <div class="blob2">
+                <svg xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 112 310 143">
+                    <path class="path2" fill="none" stroke="#ffff00" stroke-width="0.5"
+                        d="M -86 345 C -87 924 22 299 140 394 C 215 459 242 374 336 419 c 63 -32 159 55 149 -101 C 330 134 411 121 367 48 c -34 -104 -40 37 -78 64 C 266 129 268 163 246 201 c -20 31 -89 19 -105 -21 C 114 112 88 178 50 137 c -26 -25 -68 5 -74.7 69.8 c -7.3 60.2 -64 48.8 -136.3 108.2 z" />
+                </svg>
+            </div>
+            <div class="blob3">
+                <svg xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 112 310 143">
+                    <path class="path3" fill="none" stroke="#ffff00" stroke-width="0.5"
+                        d="M -86 345 C -87 924 22 299 140 394 C 215 459 242 374 336 419 c 63 -32 159 55 149 -101 C 330 134 411 121 367 48 c -34 -104 -40 37 -78 64 C 266 129 268 163 246 201 c -20 31 -89 19 -105 -21 C 114 112 88 178 50 137 c -26 -25 -68 5 -74.7 69.8 c -7.3 60.2 -64 48.8 -136.3 108.2 z" />
+                </svg>
+            </div>
+            <div class="blob4">
+                <svg xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 112 310 143">
+                    <path class="path4" fill="none" stroke="#ffff00" stroke-width="0.5"
+                        d="M -86 345 C -87 924 22 299 140 394 C 215 459 242 374 336 419 c 63 -32 159 55 149 -101 C 330 134 411 121 367 48 c -34 -104 -40 37 -78 64 C 266 129 268 163 246 201 c -20 31 -89 19 -105 -21 C 114 112 88 178 50 137 c -26 -25 -68 5 -74.7 69.8 c -7.3 60.2 -64 48.8 -136.3 108.2 z" />
+                </svg>
+            </div>
         </div>
-        <div class="spacer"></div>
-    </div>
-    <div class="blob">
-        <!-- This SVG is from https://codepen.io/Ali_Farooq_/pen/gKOJqx -->
-        <svg xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 310 350">
-            <path class="path1" stroke="#ffff00" stroke-width="0.5"
-                d="M -86 345 C -87 924 22 299 140 394 C 215 459 242 374 336 419 c 63 -32 159 55 149 -101 C 330 134 411 121 367 48 c -34 -104 -40 37 -78 64 C 266 129 268 163 246 201 c -20 31 -89 19 -105 -21 C 114 112 88 178 50 137 c -26 -25 -68 5 -74.7 69.8 c -7.3 60.2 -64 48.8 -136.3 108.2 z" />
-        </svg>
-    </div>
-    <div class="blob2">
-        <!-- This SVG is from https://codepen.io/Ali_Farooq_/pen/gKOJqx -->
-        <svg xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 310 350">
-            <path class="path2" stroke="#ffff00" stroke-width="0.5"
-                d="M -86 345 C -87 924 22 299 140 394 C 215 459 242 374 336 419 c 63 -32 159 55 149 -101 C 330 134 411 121 367 48 c -34 -104 -40 37 -78 64 C 266 129 268 163 246 201 c -20 31 -89 19 -105 -21 C 114 112 88 178 50 137 c -26 -25 -68 5 -74.7 69.8 c -7.3 60.2 -64 48.8 -136.3 108.2 z" />
-        </svg>
-    </div>
-    <div class="blob3">
-        <!-- This SVG is from https://codepen.io/Ali_Farooq_/pen/gKOJqx -->
-        <svg xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 310 350">
-            <path class="path3" stroke="#ffff00" stroke-width="0.5"
-                d="M -86 345 C -87 924 22 299 140 394 C 215 459 242 374 336 419 c 63 -32 159 55 149 -101 C 330 134 411 121 367 48 c -34 -104 -40 37 -78 64 C 266 129 268 163 246 201 c -20 31 -89 19 -105 -21 C 114 112 88 178 50 137 c -26 -25 -68 5 -74.7 69.8 c -7.3 60.2 -64 48.8 -136.3 108.2 z" />
-        </svg>
-    </div>
-    <div class="blob4">
-        <!-- This SVG is from https://codepen.io/Ali_Farooq_/pen/gKOJqx -->
-        <svg xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 310 350">
-            <path class="path4" stroke="#ffff00" stroke-width="0.5"
-                d="M -86 345 C -87 924 22 299 140 394 C 215 459 242 374 336 419 c 63 -32 159 55 149 -101 C 330 134 411 121 367 48 c -34 -104 -40 37 -78 64 C 266 129 268 163 246 201 c -20 31 -89 19 -105 -21 C 114 112 88 178 50 137 c -26 -25 -68 5 -74.7 69.8 c -7.3 60.2 -64 48.8 -136.3 108.2 z" />
-        </svg>
-    </div>
-    <div class="empty-space"></div>
-    <div class="introbox">
-        <div class="titlebox">
-            <h1 class="title">
-                Joel Helgstrand
-            </h1>
-            <h3 class="subtitle">
-                Interaction Designer
-            </h3>
+
+        <!-- =================================================================
+             SECTION 2: PORTFOLIO (#portfolio)
+             Full-visibility case studies — no modals or click-throughs needed.
+             ================================================================= -->
+        <section class="page-section portfolio-section" id="portfolio" aria-labelledby="portfolio-heading">
+            <div class="portfolio-header">
+                <div>
+                    <h2 class="section-title" id="portfolio-heading">Portfolio</h2>
+                    <p class="subtitle">Selected Game Design, Interaction Design &amp; UX projects</p>
+                    <p class="lead-text">
+                        Every project is presented in full below — visuals, design process, and
+                        outcomes — so you can scroll straight through without clicking into separate pages.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Discipline filter bar (controlled by script.js) -->
+            <div class="portfolio-controls">
+                <div class="filter-group" role="group" aria-label="Filter projects by discipline">
+                    <button class="filter-btn is-active" id="filter-all" type="button" data-filter="all" aria-pressed="true">
+                        All Projects
+                    </button>
+                    <button class="filter-btn" id="filter-game" type="button" data-filter="game" aria-pressed="false">
+                        Game Design
+                    </button>
+                    <button class="filter-btn" id="filter-ixd" type="button" data-filter="ixd" aria-pressed="false">
+                        UX / IxD
+                    </button>
+                </div>
+                <p class="project-count" id="project-count" aria-live="polite">
+                    Showing 3 of 3 placeholder projects
+                </p>
+            </div>
+
+            <!-- Quick-jump index pills (automatically matches the project IDs below) -->
+            <nav class="project-index-nav" aria-label="Jump to project">
+                <a class="index-pill" href="#project-01">
+                    <span class="index-pill__num">01</span>
+                    <span>Relaxation Realm</span>
+                </a>
+                <a class="index-pill" href="#project-02">
+                    <span class="index-pill__num">02</span>
+                    <span>[Placeholder] Game Design Project</span>
+                </a>
+                <a class="index-pill" href="#project-03">
+                    <span class="index-pill__num">03</span>
+                    <span>[Placeholder] UX / IxD Systems Project</span>
+                </a>
+            </nav>
+
+            <!-- =============================================================
+                 HOW TO ADD A NEW PROJECT TO YOUR PORTFOLIO:
+                 1. Copy any <article class="case-study"> block below.
+                 2. Paste it above the "NEXT PROJECT SLOT" block at the bottom.
+                 3. Update id="project-0X" and add a matching quick-jump link
+                    in .project-index-nav above.
+                 4. Set data-category to either "game" (Game Design) or
+                    "ixd" (UX / IxD) so the filter buttons work automatically.
+                 5. Replace each <div class="placeholder-media">...</div>
+                    with a real <img> (or <video autoplay muted loop playsinline>):
+                      <img src="img/your-image.png" alt="Short description">
+                 6. Remove any optional link buttons you don't need.
+                 ============================================================= -->
+            <div class="case-study-list" id="portfolio-list">
+
+                <!-- =========================================================
+                     PROJECT 01: RELAXATION REALM (Existing project placeholder)
+                     ========================================================= -->
+                <article class="case-study reveal" id="project-01" data-category="ixd">
+                    <header class="case-study__header">
+                        <div class="case-study__eyebrow">
+                            <span class="case-study__num">01</span>
+                            <span class="case-study__category">Interaction Design</span>
+                            <span class="case-study__year">202X</span>
+                        </div>
+                        <h3 class="case-study__title">Relaxation Realm</h3>
+                        <p class="case-study__tagline">
+                            [PLACEHOLDER TAGLINE] One crisp sentence summarizing what Relaxation Realm
+                            is and the experience it creates.
+                        </p>
+                    </header>
+
+                    <!-- Project metadata strip -->
+                    <div class="case-study__specs">
+                        <div>
+                            <span class="spec-label">Role</span>
+                            <span class="spec-value">[Placeholder: Interaction Designer]</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Context</span>
+                            <span class="spec-value">[Placeholder: Malm&ouml; University / Solo or Team]</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Timeline</span>
+                            <span class="spec-value">[Placeholder: X Weeks &middot; 202X]</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Tools / Methods</span>
+                            <span class="spec-value">[Placeholder: Figma, Prototyping, User Testing]</span>
+                        </div>
+                    </div>
+
+                    <!-- Full visual gallery (1 wide hero + 2 supporting frames) -->
+                    <div class="case-study__gallery">
+                        <figure class="media-frame media-frame--hero">
+                            <!-- SWAP LATER: <img src="img/relaxation-realm-hero.png" alt="Relaxation Realm main showcase"> -->
+                            <div class="placeholder-media">
+                                <span class="placeholder-media__badge">Hero Visual Placeholder</span>
+                                <p class="placeholder-media__title">Relaxation Realm &mdash; Main Showcase (16:9)</p>
+                                <p class="placeholder-media__hint">Replace with your best hero screenshot, render, or demo GIF/video in img/.</p>
+                            </div>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <!-- SWAP LATER: <img src="img/relaxation-realm-process.png" alt="Relaxation Realm early sketches and wireframes"> -->
+                            <div class="placeholder-media">
+                                <span class="placeholder-media__badge">Process Placeholder</span>
+                                <p class="placeholder-media__title">Sketches, Flows &amp; Prototyping (16:10)</p>
+                                <p class="placeholder-media__hint">Great for showing iteration, wireframes, or physical/digital tests.</p>
+                            </div>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <!-- SWAP LATER: <img src="img/relaxation-realm-detail.png" alt="Relaxation Realm key interaction detail"> -->
+                            <div class="placeholder-media">
+                                <span class="placeholder-media__badge">Detail Placeholder</span>
+                                <p class="placeholder-media__title">Key Interaction / Final Detail (16:10)</p>
+                                <p class="placeholder-media__hint">Highlight a core interaction state, UI close-up, or user test moment.</p>
+                            </div>
+                        </figure>
+                    </div>
+
+                    <!-- Structured 3-part storytelling breakdown -->
+                    <div class="case-study__story">
+                        <div class="story-block">
+                            <h4 class="story-block__heading">01 // Overview &amp; Challenge</h4>
+                            <p>
+                                [PLACEHOLDER] Explain the starting brief or question behind Relaxation Realm.
+                                Who was it designed for, and what feeling or problem were you exploring?
+                            </p>
+                        </div>
+                        <div class="story-block">
+                            <h4 class="story-block__heading">02 // Process &amp; Key Decisions</h4>
+                            <p>
+                                [PLACEHOLDER] Walk through how you moved from early concepts to a working
+                                prototype — key design decisions, trade-offs, and insights from testing.
+                            </p>
+                        </div>
+                        <div class="story-block">
+                            <h4 class="story-block__heading">03 // Outcome &amp; Takeaways</h4>
+                            <p>
+                                [PLACEHOLDER] Summarize what you delivered, how users responded to the final
+                                experience, and what you carried forward into later work.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tags + optional external links -->
+                    <footer class="case-study__footer">
+                        <ul class="project-tags" aria-label="Project tags">
+                            <li>Interaction Design</li>
+                            <li>Prototyping</li>
+                            <li>User Experience</li>
+                        </ul>
+                        <div class="case-study__links">
+                            <!-- Optional links: replace # with a real URL or remove this block -->
+                            <a class="text-action" href="#contact">[Placeholder: Link / Prototype &nearr;]</a>
+                        </div>
+                    </footer>
+                </article>
+
+                <!-- =========================================================
+                     PROJECT 02: GAME DESIGN PROJECT PLACEHOLDER
+                     Tailored for Visual Game & Media Design (Royal Danish Academy)
+                     ========================================================= -->
+                <article class="case-study reveal" id="project-02" data-category="game">
+                    <header class="case-study__header">
+                        <div class="case-study__eyebrow">
+                            <span class="case-study__num">02</span>
+                            <span class="case-study__category">Game Design</span>
+                            <span class="case-study__year">202X</span>
+                        </div>
+                        <h3 class="case-study__title">[Placeholder] Game Design Project</h3>
+                        <p class="case-study__tagline">
+                            [PLACEHOLDER TAGLINE] High-concept pitch for a game project — genre, core
+                            mechanic, visual mood, and what makes it fun to play.
+                        </p>
+                    </header>
+
+                    <div class="case-study__specs">
+                        <div>
+                            <span class="spec-label">Role</span>
+                            <span class="spec-value">[Placeholder: Game &amp; Visual Designer]</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Context</span>
+                            <span class="spec-value">[Placeholder: Royal Danish Academy &middot; Team of X]</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Timeline</span>
+                            <span class="spec-value">[Placeholder: X Weeks &middot; 202X]</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Engine &amp; Tools</span>
+                            <span class="spec-value">[Placeholder: Unity / Godot / Blender / Figma]</span>
+                        </div>
+                    </div>
+
+                    <div class="case-study__gallery">
+                        <figure class="media-frame media-frame--hero">
+                            <!-- SWAP LATER: <img src="img/game-project-hero.png" alt="Gameplay hero screenshot"> -->
+                            <div class="placeholder-media">
+                                <span class="placeholder-media__badge">Hero Gameplay Placeholder</span>
+                                <p class="placeholder-media__title">Key Art or In-Engine Gameplay Shot (16:9)</p>
+                                <p class="placeholder-media__hint">Ideal for a dramatic gameplay screenshot, trailer still, or looping gameplay clip.</p>
+                            </div>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <!-- SWAP LATER: <img src="img/game-project-loop.png" alt="Core loop diagram or level layout"> -->
+                            <div class="placeholder-media">
+                                <span class="placeholder-media__badge">Design Artifact Placeholder</span>
+                                <p class="placeholder-media__title">Core Loop / Level Blockout / Art Direction (16:10)</p>
+                                <p class="placeholder-media__hint">Show level maps, mechanics diagrams, visual moodboards, or greybox progress.</p>
+                            </div>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <!-- SWAP LATER: <img src="img/game-project-ui.png" alt="In-game HUD or playtesting moment"> -->
+                            <div class="placeholder-media">
+                                <span class="placeholder-media__badge">Systems / UI Placeholder</span>
+                                <p class="placeholder-media__title">Game UI, Feedback &amp; Playtest Moment (16:10)</p>
+                                <p class="placeholder-media__hint">Great place to showcase how your IxD background elevated HUD, onboarding, or game feel.</p>
+                            </div>
+                        </figure>
+                    </div>
+
+                    <div class="case-study__story">
+                        <div class="story-block">
+                            <h4 class="story-block__heading">01 // Concept &amp; Player Experience</h4>
+                            <p>
+                                [PLACEHOLDER] Describe the core fantasy, target player feeling, and design
+                                pillars that guided both the mechanics and visual direction.
+                            </p>
+                        </div>
+                        <div class="story-block">
+                            <h4 class="story-block__heading">02 // Mechanics &amp; Playtesting</h4>
+                            <p>
+                                [PLACEHOLDER] Detail what changed between early greybox prototypes and the
+                                final build — playtest observations, pacing tweaks, or UI/feedback improvements.
+                            </p>
+                        </div>
+                        <div class="story-block">
+                            <h4 class="story-block__heading">03 // Outcome &amp; Learnings</h4>
+                            <p>
+                                [PLACEHOLDER] Note what was built (playable vertical slice, exhibition demo,
+                                game jam entry) and your biggest design takeaways from shipping it.
+                            </p>
+                        </div>
+                    </div>
+
+                    <footer class="case-study__footer">
+                        <ul class="project-tags" aria-label="Project tags">
+                            <li>Game Design</li>
+                            <li>Visual Direction</li>
+                            <li>Playtesting</li>
+                            <li>Game UI</li>
+                        </ul>
+                        <div class="case-study__links">
+                            <a class="text-action" href="#contact">[Placeholder: Playable Demo / Build &nearr;]</a>
+                            <a class="text-action" href="#contact">[Placeholder: Gameplay Video &nearr;]</a>
+                        </div>
+                    </footer>
+                </article>
+
+                <!-- =========================================================
+                     PROJECT 03: UX / IXD SYSTEMS PROJECT PLACEHOLDER
+                     Tailored for a large UX / Interaction Design case study
+                     ========================================================= -->
+                <article class="case-study reveal" id="project-03" data-category="ixd">
+                    <header class="case-study__header">
+                        <div class="case-study__eyebrow">
+                            <span class="case-study__num">03</span>
+                            <span class="case-study__category">UX / Interaction Design</span>
+                            <span class="case-study__year">202X</span>
+                        </div>
+                        <h3 class="case-study__title">[Placeholder] UX / IxD Systems Project</h3>
+                        <p class="case-study__tagline">
+                            [PLACEHOLDER TAGLINE] One-line summary of a comprehensive UX research,
+                            service design, or digital product case study.
+                        </p>
+                    </header>
+
+                    <div class="case-study__specs">
+                        <div>
+                            <span class="spec-label">Role</span>
+                            <span class="spec-value">[Placeholder: UX &amp; Interaction Designer]</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Context</span>
+                            <span class="spec-value">[Placeholder: Malm&ouml; University / Bachelor Project]</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Timeline</span>
+                            <span class="spec-value">[Placeholder: X Weeks &middot; 202X]</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Methods &amp; Tools</span>
+                            <span class="spec-value">[Placeholder: Interviews, Wireframes, Figma]</span>
+                        </div>
+                    </div>
+
+                    <div class="case-study__gallery">
+                        <figure class="media-frame media-frame--hero">
+                            <!-- SWAP LATER: <img src="img/ux-project-hero.png" alt="UX project final screens overview"> -->
+                            <div class="placeholder-media">
+                                <span class="placeholder-media__badge">Hero Overview Placeholder</span>
+                                <p class="placeholder-media__title">Final Product / System Overview (16:9)</p>
+                                <p class="placeholder-media__hint">Showcase final screens, device mockups, or the full user journey at a glance.</p>
+                            </div>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <!-- SWAP LATER: <img src="img/ux-project-research.png" alt="Research synthesis and user flows"> -->
+                            <div class="placeholder-media">
+                                <span class="placeholder-media__badge">Research Placeholder</span>
+                                <p class="placeholder-media__title">Research Synthesis &amp; Architecture (16:10)</p>
+                                <p class="placeholder-media__hint">Include journey maps, affinity diagrams, or early wireframe iterations.</p>
+                            </div>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <!-- SWAP LATER: <img src="img/ux-project-prototype.png" alt="Interactive prototype and usability test"> -->
+                            <div class="placeholder-media">
+                                <span class="placeholder-media__badge">Validation Placeholder</span>
+                                <p class="placeholder-media__title">High-Fidelity Flows &amp; Testing (16:10)</p>
+                                <p class="placeholder-media__hint">Show before/after improvements, design components, or test findings.</p>
+                            </div>
+                        </figure>
+                    </div>
+
+                    <div class="case-study__story">
+                        <div class="story-block">
+                            <h4 class="story-block__heading">01 // Problem &amp; Discovery</h4>
+                            <p>
+                                [PLACEHOLDER] Outline the user need, context, and key insights uncovered
+                                during interviews, observation, or desk research.
+                            </p>
+                        </div>
+                        <div class="story-block">
+                            <h4 class="story-block__heading">02 // Exploration &amp; Prototyping</h4>
+                            <p>
+                                [PLACEHOLDER] Explain the information architecture, interaction model, and
+                                iterations that turned research into a tangible solution.
+                            </p>
+                        </div>
+                        <div class="story-block">
+                            <h4 class="story-block__heading">03 // Validation &amp; Impact</h4>
+                            <p>
+                                [PLACEHOLDER] Share usability testing results, concrete improvements, and
+                                reflections on what you'd explore next.
+                            </p>
+                        </div>
+                    </div>
+
+                    <footer class="case-study__footer">
+                        <ul class="project-tags" aria-label="Project tags">
+                            <li>UX Research</li>
+                            <li>Interaction Design</li>
+                            <li>Usability Testing</li>
+                        </ul>
+                        <div class="case-study__links">
+                            <a class="text-action" href="#contact">[Placeholder: Interactive Prototype &nearr;]</a>
+                        </div>
+                    </footer>
+                </article>
+
+                <!-- FUTURE PROJECT SLOT (Delete once you've added your projects) -->
+                <div class="add-project-slot reveal" aria-label="Future project placeholder slot">
+                    <span class="add-slot-icon" aria-hidden="true">+</span>
+                    <h3 class="add-slot-title">[Next Project Slot]</h3>
+                    <p class="add-slot-text">
+                        Duplicate any <code>&lt;article class="case-study"&gt;</code> block in
+                        <code>index.html</code> to publish another full Game, UX, or IxD project here.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 3: CONTACT (#contact)
+             ================================================================= -->
+        <section class="page-section section-divider" id="contact" aria-labelledby="contact-heading">
+            <h2 class="section-title" id="contact-heading">Contact</h2>
+            <p class="subtitle">Let's talk games, interaction design &amp; collaborations</p>
+
+            <div class="contact-grid">
+                <!-- Left panel: direct message & contact links -->
+                <div class="placeholder-panel">
+                    <p>
+                        Always happy to chat about game design, UX/IxD projects, internships, or
+                        creative collaborations. Reach out directly by email or connect on LinkedIn.
+                    </p>
+                    <div class="contact-links">
+                        <a class="cta-link" id="contact-email" href="mailto:joel.helgstrand@gmail.com">
+                            <span>joel.helgstrand@gmail.com</span>
+                            <span class="cta-link__arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a class="cta-link" id="contact-linkedin" href="https://www.linkedin.com/in/joel-helgstrand-89b130290/" target="_blank" rel="noopener noreferrer">
+                            <span>LinkedIn</span>
+                            <span class="cta-link__arrow" aria-hidden="true">&nearr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right panel: quick profile summary -->
+                <div class="placeholder-panel">
+                    <ul class="contact-meta-list">
+                        <li>
+                            <span class="spec-label">Currently Studying</span>
+                            <span class="spec-value">M.A. Visual Game &amp; Media Design &mdash; Royal Danish Academy</span>
+                        </li>
+                        <li>
+                            <span class="spec-label">Previous Degree</span>
+                            <span class="spec-value">B.Sc. Interaction Design &mdash; Malm&ouml; University</span>
+                        </li>
+                        <li>
+                            <span class="spec-label">Based In</span>
+                            <span class="spec-value">&Oslash;resund Region (Copenhagen / Malm&ouml;)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SITE FOOTER -->
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <span>Joel Helgstrand &mdash; <span class="site-footer__accent">Game Design Student &amp; Interaction Designer</span></span>
+            <span>joelhelg.com</span>
         </div>
-        <img class="imagebox" src="img/avatar-placeholder.png">
-        </img>
-    </div>
-    <div class="morebox">
-        <div class="titlebox">
-            <h1 class="title">
-                Curious?
-            </h1>
-            <h3 class="subtitle">
-                Check out my portfolio!
-            </h3>
-        </div>
-        
-    </div>
+    </footer>
 </body>
 
 </html>
