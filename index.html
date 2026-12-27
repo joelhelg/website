@@ -161,10 +161,10 @@
             <div class="portfolio-header">
                 <div>
                     <h2 class="section-title" id="portfolio-heading">Portfolio</h2>
-                    <p class="subtitle">Selected Game Design, Interaction Design &amp; UX projects</p>
+                    <p class="subtitle">Selected Game, VR, Interaction Design &amp; Visual Work</p>
                     <p class="lead-text">
-                        Every project is presented in full below — visuals, design process, and
-                        outcomes — so you can scroll straight through without clicking into separate pages.
+                        Every project is presented in full below &mdash; visuals, methodology, and
+                        results &mdash; so you can scroll straight through without clicking into separate pages.
                     </p>
                 </div>
             </div>
@@ -175,370 +175,1012 @@
                     <button class="filter-btn is-active" id="filter-all" type="button" data-filter="all" aria-pressed="true">
                         All Projects
                     </button>
-                    <button class="filter-btn" id="filter-game" type="button" data-filter="game" aria-pressed="false">
-                        Game Design
+                    <button class="filter-btn" id="filter-game-vr" type="button" data-filter="game-vr" aria-pressed="false">
+                        Games &amp; VR
                     </button>
                     <button class="filter-btn" id="filter-ixd" type="button" data-filter="ixd" aria-pressed="false">
-                        UX / IxD
+                        Interaction &amp; Tangible
+                    </button>
+                    <button class="filter-btn" id="filter-creative" type="button" data-filter="creative" aria-pressed="false">
+                        Visual &amp; 3D
                     </button>
                 </div>
                 <p class="project-count" id="project-count" aria-live="polite">
-                    Showing 3 of 3 placeholder projects
+                    Showing 6 of 6 projects
                 </p>
             </div>
 
-            <!-- Quick-jump index pills (automatically matches the project IDs below) -->
+            <!-- Quick-jump index pills (automatically synced with filters by script.js) -->
             <nav class="project-index-nav" aria-label="Jump to project">
                 <a class="index-pill" href="#project-01">
                     <span class="index-pill__num">01</span>
-                    <span>Relaxation Realm</span>
+                    <span>Character-Driven Choice</span>
                 </a>
                 <a class="index-pill" href="#project-02">
                     <span class="index-pill__num">02</span>
-                    <span>[Placeholder] Game Design Project</span>
+                    <span>Relaxation Realm</span>
                 </a>
                 <a class="index-pill" href="#project-03">
                     <span class="index-pill__num">03</span>
-                    <span>[Placeholder] UX / IxD Systems Project</span>
+                    <span>Virtual Physicality</span>
+                </a>
+                <a class="index-pill" href="#project-04">
+                    <span class="index-pill__num">04</span>
+                    <span>TetraLamp</span>
+                </a>
+                <a class="index-pill" href="#project-05">
+                    <span class="index-pill__num">05</span>
+                    <span>Mediated Presence</span>
+                </a>
+                <a class="index-pill" href="#project-06">
+                    <span class="index-pill__num">06</span>
+                    <span>Miscellaneous Creative Projects</span>
                 </a>
             </nav>
 
             <!-- =============================================================
-                 HOW TO ADD A NEW PROJECT TO YOUR PORTFOLIO:
+                 HOW TO ADD A NEW PROJECT:
                  1. Copy any <article class="case-study"> block below.
-                 2. Paste it above the "NEXT PROJECT SLOT" block at the bottom.
-                 3. Update id="project-0X" and add a matching quick-jump link
+                 2. Update id="project-0X" and add a matching quick-jump link
                     in .project-index-nav above.
-                 4. Set data-category to either "game" (Game Design) or
-                    "ixd" (UX / IxD) so the filter buttons work automatically.
-                 5. Replace each <div class="placeholder-media">...</div>
-                    with a real <img> (or <video autoplay muted loop playsinline>):
-                      <img src="img/your-image.png" alt="Short description">
-                 6. Remove any optional link buttons you don't need.
+                 3. Set data-category to "game-vr", "ixd", or "creative" so
+                    the filter buttons include it automatically.
+                 4. Place project images in img/projects/<project-name>/ and
+                    reference them inside <figure class="media-frame"> blocks.
                  ============================================================= -->
             <div class="case-study-list" id="portfolio-list">
 
                 <!-- =========================================================
-                     PROJECT 01: RELAXATION REALM (Existing project placeholder)
+                     PROJECT 01: CHARACTER-DRIVEN CHOICE IN INTERACTIVE NARRATIVES
                      ========================================================= -->
-                <article class="case-study reveal" id="project-01" data-category="ixd">
+                <article class="case-study reveal" id="project-01" data-category="game-vr">
                     <header class="case-study__header">
                         <div class="case-study__eyebrow">
                             <span class="case-study__num">01</span>
-                            <span class="case-study__category">Interaction Design</span>
-                            <span class="case-study__year">202X</span>
+                            <span class="case-study__category">Games &amp; Interactive Narrative</span>
+                            <span class="case-study__year">Bachelor Thesis</span>
                         </div>
-                        <h3 class="case-study__title">Relaxation Realm</h3>
+                        <h3 class="case-study__title">Character-Driven Choice in Interactive Narratives</h3>
                         <p class="case-study__tagline">
-                            [PLACEHOLDER TAGLINE] One crisp sentence summarizing what Relaxation Realm
-                            is and the experience it creates.
+                            An explorative research-through-design investigation into character-driven choice
+                            in interactive narratives and games. Six Twine prototypes were developed to evaluate
+                            different concepts around player agency, role-play, and character expression.
                         </p>
                     </header>
 
-                    <!-- Project metadata strip -->
                     <div class="case-study__specs">
                         <div>
-                            <span class="spec-label">Role</span>
-                            <span class="spec-value">[Placeholder: Interaction Designer]</span>
+                            <span class="spec-label">Type of Project</span>
+                            <span class="spec-value">Thesis &mdash; Research through Design</span>
                         </div>
                         <div>
-                            <span class="spec-label">Context</span>
-                            <span class="spec-value">[Placeholder: Malm&ouml; University / Solo or Team]</span>
+                            <span class="spec-label">Project Length</span>
+                            <span class="spec-value">15 weeks</span>
                         </div>
                         <div>
-                            <span class="spec-label">Timeline</span>
-                            <span class="spec-value">[Placeholder: X Weeks &middot; 202X]</span>
+                            <span class="spec-label">Team Size</span>
+                            <span class="spec-value">Individual</span>
                         </div>
                         <div>
-                            <span class="spec-label">Tools / Methods</span>
-                            <span class="spec-value">[Placeholder: Figma, Prototyping, User Testing]</span>
+                            <span class="spec-label">Tools &amp; Methods</span>
+                            <span class="spec-value">Twine, Playtesting, Affinity Diagramming</span>
                         </div>
                     </div>
 
-                    <!-- Full visual gallery (1 wide hero + 2 supporting frames) -->
+                    <!-- Primary + supporting visuals -->
                     <div class="case-study__gallery">
                         <figure class="media-frame media-frame--hero">
-                            <!-- SWAP LATER: <img src="img/relaxation-realm-hero.png" alt="Relaxation Realm main showcase"> -->
-                            <div class="placeholder-media">
-                                <span class="placeholder-media__badge">Hero Visual Placeholder</span>
-                                <p class="placeholder-media__title">Relaxation Realm &mdash; Main Showcase (16:9)</p>
-                                <p class="placeholder-media__hint">Replace with your best hero screenshot, render, or demo GIF/video in img/.</p>
+                            <div class="media-frame__visual">
+                                <img src="img/projects/interactive-narratives/twine-branching-map.png"
+                                    alt="Branching narrative node map built in Twine showing player paths and choices"
+                                    loading="lazy">
                             </div>
+                            <figcaption class="media-caption">
+                                <span>Branching narrative structure built in Twine to test agency and choice</span>
+                            </figcaption>
                         </figure>
 
                         <figure class="media-frame">
-                            <!-- SWAP LATER: <img src="img/relaxation-realm-process.png" alt="Relaxation Realm early sketches and wireframes"> -->
-                            <div class="placeholder-media">
-                                <span class="placeholder-media__badge">Process Placeholder</span>
-                                <p class="placeholder-media__title">Sketches, Flows &amp; Prototyping (16:10)</p>
-                                <p class="placeholder-media__hint">Great for showing iteration, wireframes, or physical/digital tests.</p>
+                            <div class="media-frame__visual">
+                                <img src="img/projects/interactive-narratives/exhibition-poster.jpg"
+                                    alt="Bachelor thesis exhibition display poster and playable laptop station for Choice, Story &amp; Character"
+                                    loading="lazy">
                             </div>
+                            <figcaption class="media-caption">
+                                <span>Exhibition poster &amp; playable prototype station</span>
+                            </figcaption>
                         </figure>
 
                         <figure class="media-frame">
-                            <!-- SWAP LATER: <img src="img/relaxation-realm-detail.png" alt="Relaxation Realm key interaction detail"> -->
-                            <div class="placeholder-media">
-                                <span class="placeholder-media__badge">Detail Placeholder</span>
-                                <p class="placeholder-media__title">Key Interaction / Final Detail (16:10)</p>
-                                <p class="placeholder-media__hint">Highlight a core interaction state, UI close-up, or user test moment.</p>
+                            <div class="media-frame__visual">
+                                <img src="img/projects/interactive-narratives/playtesting-session.jpg"
+                                    alt="Individual playtesting session with think-aloud observation and note-taking"
+                                    loading="lazy">
                             </div>
+                            <figcaption class="media-caption">
+                                <span>Playtesting observation &amp; semi-structured interview</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/interactive-narratives/twine-structure-vertical.jpg"
+                                    alt="Vertical branching Twine prototype mapping emotional and character-driven dialogue paths"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Prototype dialogue &amp; emotion branching tree</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/interactive-narratives/character-traits-output.png"
+                                    alt="In-game character trait evaluation readout tracking Compassion, Curiosity, Impulsiveness, Sociability, and Integrity"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Dynamic character trait tracking output based on player actions</span>
+                            </figcaption>
                         </figure>
                     </div>
 
-                    <!-- Structured 3-part storytelling breakdown -->
                     <div class="case-study__story">
                         <div class="story-block">
-                            <h4 class="story-block__heading">01 // Overview &amp; Challenge</h4>
+                            <h4 class="story-block__heading">01 // Methodology</h4>
                             <p>
-                                [PLACEHOLDER] Explain the starting brief or question behind Relaxation Realm.
-                                Who was it designed for, and what feeling or problem were you exploring?
+                                Adopting a Material Exploration approach to Research through Design, the project
+                                moved beyond traditional user-centered problem solving to experimentally explore
+                                the inherent properties of interactive narratives.
                             </p>
+                            <ul class="story-list">
+                                <li><strong>Twine Prototyping:</strong> Rapidly built six text-based game prototypes testing complex branching structures.</li>
+                                <li><strong>Round 1 (Choice):</strong> Explored the spectrum of agency from rigid linearity (Illusion of Choice) to open-world freedom.</li>
+                                <li><strong>Round 2 (Character):</strong> Experimented with stat-tracking, character creation systems, and emotion-based decisions.</li>
+                            </ul>
                         </div>
+
                         <div class="story-block">
-                            <h4 class="story-block__heading">02 // Process &amp; Key Decisions</h4>
-                            <p>
-                                [PLACEHOLDER] Walk through how you moved from early concepts to a working
-                                prototype — key design decisions, trade-offs, and insights from testing.
-                            </p>
+                            <h4 class="story-block__heading">02 // Evaluation &amp; Analysis</h4>
+                            <ul class="story-list">
+                                <li><strong>User Testing:</strong> Conducted 10 individual sessions (2 per participant) using a formal playtesting protocol.</li>
+                                <li><strong>Qualitative Methods:</strong> Combined direct gameplay observation and think-aloud protocols with semi-structured interviews to probe the &ldquo;why&rdquo; behind player decisions.</li>
+                                <li><strong>Synthesis:</strong> Processed findings with Affinity Diagramming to uncover overarching themes in role-play and narrative engagement.</li>
+                            </ul>
                         </div>
+
                         <div class="story-block">
-                            <h4 class="story-block__heading">03 // Outcome &amp; Takeaways</h4>
+                            <h4 class="story-block__heading">03 // Results &amp; Conclusion</h4>
+                            <ul class="story-list">
+                                <li><strong>Freedom vs. Purpose:</strong> Open structures offered freedom but often lacked direction, while linear structures provided purpose but felt constraining.</li>
+                                <li><strong>Importance of Setting:</strong> Fantastical settings facilitated role-play, whereas realistic settings led players to project themselves onto the character.</li>
+                                <li><strong>Character Integration:</strong> &ldquo;Blank slate&rdquo; characters struggled without a baseline personality, and emotion-based choices often disconnected player intent from narrative results.</li>
+                            </ul>
                             <p>
-                                [PLACEHOLDER] Summarize what you delivered, how users responded to the final
-                                experience, and what you carried forward into later work.
+                                Ultimately, interactive narratives best facilitate role-play through a hybrid approach:
+                                combining initial character creation with ongoing development through narrative choice.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Tags + optional external links -->
                     <footer class="case-study__footer">
-                        <ul class="project-tags" aria-label="Project tags">
-                            <li>Interaction Design</li>
-                            <li>Prototyping</li>
-                            <li>User Experience</li>
+                        <ul class="project-tags" aria-label="Project keywords">
+                            <li>Interactive Narrative</li>
+                            <li>Agency</li>
+                            <li>Role-play</li>
+                            <li>Choice</li>
+                            <li>Character Expression</li>
+                            <li>Branching Narratives</li>
+                            <li>Character Development</li>
                         </ul>
-                        <div class="case-study__links">
-                            <!-- Optional links: replace # with a real URL or remove this block -->
-                            <a class="text-action" href="#contact">[Placeholder: Link / Prototype &nearr;]</a>
-                        </div>
                     </footer>
                 </article>
 
                 <!-- =========================================================
-                     PROJECT 02: GAME DESIGN PROJECT PLACEHOLDER
-                     Tailored for Visual Game & Media Design (Royal Danish Academy)
+                     PROJECT 02: RELAXATION REALM
                      ========================================================= -->
-                <article class="case-study reveal" id="project-02" data-category="game">
+                <article class="case-study reveal" id="project-02" data-category="game-vr">
                     <header class="case-study__header">
                         <div class="case-study__eyebrow">
                             <span class="case-study__num">02</span>
-                            <span class="case-study__category">Game Design</span>
-                            <span class="case-study__year">202X</span>
+                            <span class="case-study__category">Virtual Reality &amp; Biofeedback</span>
+                            <span class="case-study__year">User-Centered Design</span>
                         </div>
-                        <h3 class="case-study__title">[Placeholder] Game Design Project</h3>
+                        <h3 class="case-study__title">Relaxation Realm</h3>
                         <p class="case-study__tagline">
-                            [PLACEHOLDER TAGLINE] High-concept pitch for a game project — genre, core
-                            mechanic, visual mood, and what makes it fun to play.
+                            A portable, standalone VR experience in Unity3D designed to aid stress management
+                            through subtle, naturalistic biofeedback visualizations.
                         </p>
                     </header>
 
                     <div class="case-study__specs">
                         <div>
-                            <span class="spec-label">Role</span>
-                            <span class="spec-value">[Placeholder: Game &amp; Visual Designer]</span>
+                            <span class="spec-label">Type of Project</span>
+                            <span class="spec-value">User-Centered Design</span>
                         </div>
                         <div>
-                            <span class="spec-label">Context</span>
-                            <span class="spec-value">[Placeholder: Royal Danish Academy &middot; Team of X]</span>
+                            <span class="spec-label">Project Length</span>
+                            <span class="spec-value">5 weeks</span>
                         </div>
                         <div>
-                            <span class="spec-label">Timeline</span>
-                            <span class="spec-value">[Placeholder: X Weeks &middot; 202X]</span>
+                            <span class="spec-label">Team Size</span>
+                            <span class="spec-value">Individual</span>
                         </div>
                         <div>
-                            <span class="spec-label">Engine &amp; Tools</span>
-                            <span class="spec-value">[Placeholder: Unity / Godot / Blender / Figma]</span>
+                            <span class="spec-label">Tools &amp; Tech</span>
+                            <span class="spec-value">Unity3D, Standalone VR, Biosensors</span>
                         </div>
                     </div>
 
                     <div class="case-study__gallery">
                         <figure class="media-frame media-frame--hero">
-                            <!-- SWAP LATER: <img src="img/game-project-hero.png" alt="Gameplay hero screenshot"> -->
-                            <div class="placeholder-media">
-                                <span class="placeholder-media__badge">Hero Gameplay Placeholder</span>
-                                <p class="placeholder-media__title">Key Art or In-Engine Gameplay Shot (16:9)</p>
-                                <p class="placeholder-media__hint">Ideal for a dramatic gameplay screenshot, trailer still, or looping gameplay clip.</p>
+                            <div class="media-frame__visual">
+                                <img src="img/projects/relaxation-realm/hero-vr-forest.jpg"
+                                    alt="Relaxation Realm standalone VR headset with biosensor concept and sunlit virtual forest environment"
+                                    loading="lazy">
                             </div>
+                            <figcaption class="media-caption">
+                                <span>Standalone VR headset &amp; virtual forest concept</span>
+                                <a class="media-caption__link" href="https://youtu.be/1VX2bFz3GiM" target="_blank" rel="noopener noreferrer">
+                                    Watch Showcase Video &nearr;
+                                </a>
+                            </figcaption>
                         </figure>
 
                         <figure class="media-frame">
-                            <!-- SWAP LATER: <img src="img/game-project-loop.png" alt="Core loop diagram or level layout"> -->
-                            <div class="placeholder-media">
-                                <span class="placeholder-media__badge">Design Artifact Placeholder</span>
-                                <p class="placeholder-media__title">Core Loop / Level Blockout / Art Direction (16:10)</p>
-                                <p class="placeholder-media__hint">Show level maps, mechanics diagrams, visual moodboards, or greybox progress.</p>
+                            <div class="media-frame__visual">
+                                <img src="img/projects/relaxation-realm/tree-growth-biofeedback.jpg"
+                                    alt="Unity3D comparison showing a tree growing gradually as the user relaxes and heart rate lowers"
+                                    loading="lazy">
                             </div>
+                            <figcaption class="media-caption">
+                                <span>Abstract heart-rate visualization: tree grows as stress lowers</span>
+                            </figcaption>
                         </figure>
 
                         <figure class="media-frame">
-                            <!-- SWAP LATER: <img src="img/game-project-ui.png" alt="In-game HUD or playtesting moment"> -->
-                            <div class="placeholder-media">
-                                <span class="placeholder-media__badge">Systems / UI Placeholder</span>
-                                <p class="placeholder-media__title">Game UI, Feedback &amp; Playtest Moment (16:10)</p>
-                                <p class="placeholder-media__hint">Great place to showcase how your IxD background elevated HUD, onboarding, or game feel.</p>
+                            <div class="media-frame__visual">
+                                <img src="img/projects/relaxation-realm/unity-forest-editor.jpg"
+                                    alt="Virtual forest scene layout inside the Unity3D editor"
+                                    loading="lazy">
                             </div>
+                            <figcaption class="media-caption">
+                                <span>Virtual forest scene built in Unity3D</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/relaxation-realm/vr-user-testing.jpg"
+                                    alt="Participant user-testing Relaxation Realm in a standalone VR headset"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>VR user testing session</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/relaxation-realm/exhibition-showcase.jpg"
+                                    alt="Joel Helgstrand presenting Relaxation Realm at the project exhibition"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Exhibition presentation &amp; live headset demo</span>
+                            </figcaption>
                         </figure>
                     </div>
 
                     <div class="case-study__story">
                         <div class="story-block">
-                            <h4 class="story-block__heading">01 // Concept &amp; Player Experience</h4>
-                            <p>
-                                [PLACEHOLDER] Describe the core fantasy, target player feeling, and design
-                                pillars that guided both the mechanics and visual direction.
-                            </p>
+                            <h4 class="story-block__heading">01 // Methods</h4>
+                            <ul class="story-list">
+                                <li><strong>Fieldwork:</strong> Conducted interviews to understand how people experience and manage stress.</li>
+                                <li><strong>User Testing:</strong> Tested design aspects with users to gauge preferences and reactions.</li>
+                                <li><strong>Academic Research:</strong> Extensive research into VR and biosensor technologies informed both the initial potential and final design.</li>
+                            </ul>
                         </div>
+
                         <div class="story-block">
-                            <h4 class="story-block__heading">02 // Mechanics &amp; Playtesting</h4>
-                            <p>
-                                [PLACEHOLDER] Detail what changed between early greybox prototypes and the
-                                final build — playtest observations, pacing tweaks, or UI/feedback improvements.
-                            </p>
+                            <h4 class="story-block__heading">02 // Key Insights</h4>
+                            <ul class="story-list">
+                                <li><strong>Natural Environments:</strong> Calming, naturalistic settings promote relaxation and create a sense of safety.</li>
+                                <li><strong>Problem Processing:</strong> Helping users process stress is more effective than merely distracting them.</li>
+                                <li><strong>Abstract Stress Indicators:</strong> Showing raw stress metrics like heart rate directly can increase stress, making abstract biofeedback more effective.</li>
+                                <li><strong>Ease of Use:</strong> VR stress-relief tools must stay approachable and accessible.</li>
+                            </ul>
                         </div>
+
                         <div class="story-block">
-                            <h4 class="story-block__heading">03 // Outcome &amp; Learnings</h4>
-                            <p>
-                                [PLACEHOLDER] Note what was built (playable vertical slice, exhibition demo,
-                                game jam entry) and your biggest design takeaways from shipping it.
-                            </p>
+                            <h4 class="story-block__heading">03 // Results &amp; Design Qualities</h4>
+                            <ul class="story-list">
+                                <li><strong>Virtual Environment:</strong> A Unity3D mock-up of a virtual forest imitating adaptation to a user&rsquo;s emotional state through biosensors.</li>
+                                <li><strong>Breathing Visualization:</strong> Fireflies move more or less erratically in response to the user&rsquo;s breathing pattern.</li>
+                                <li><strong>Heart Rate Visualization:</strong> A tree grows gradually as the user relaxes, visualizing heart rate getting lower.</li>
+                                <li><strong>Portability:</strong> Designed for a standalone VR headset, requiring no external computers or controllers.</li>
+                            </ul>
                         </div>
                     </div>
 
                     <footer class="case-study__footer">
-                        <ul class="project-tags" aria-label="Project tags">
-                            <li>Game Design</li>
-                            <li>Visual Direction</li>
-                            <li>Playtesting</li>
-                            <li>Game UI</li>
+                        <ul class="project-tags" aria-label="Project keywords">
+                            <li>Virtual Reality</li>
+                            <li>Meditation</li>
+                            <li>Unity3D</li>
+                            <li>Biofeedback</li>
+                            <li>Immersion</li>
+                            <li>Stress Management</li>
+                            <li>Biosensors</li>
+                            <li>Feedback Loop</li>
                         </ul>
                         <div class="case-study__links">
-                            <a class="text-action" href="#contact">[Placeholder: Playable Demo / Build &nearr;]</a>
-                            <a class="text-action" href="#contact">[Placeholder: Gameplay Video &nearr;]</a>
+                            <a class="text-action" href="https://youtu.be/1VX2bFz3GiM" target="_blank" rel="noopener noreferrer">
+                                Showcase Video &nearr;
+                            </a>
                         </div>
                     </footer>
                 </article>
 
                 <!-- =========================================================
-                     PROJECT 03: UX / IXD SYSTEMS PROJECT PLACEHOLDER
-                     Tailored for a large UX / Interaction Design case study
+                     PROJECT 03: VIRTUAL PHYSICALITY
                      ========================================================= -->
-                <article class="case-study reveal" id="project-03" data-category="ixd">
+                <article class="case-study reveal" id="project-03" data-category="game-vr">
                     <header class="case-study__header">
                         <div class="case-study__eyebrow">
                             <span class="case-study__num">03</span>
-                            <span class="case-study__category">UX / Interaction Design</span>
-                            <span class="case-study__year">202X</span>
+                            <span class="case-study__category">VR Haptics &amp; Material Exploration</span>
+                            <span class="case-study__year">Research Through Design</span>
                         </div>
-                        <h3 class="case-study__title">[Placeholder] UX / IxD Systems Project</h3>
+                        <h3 class="case-study__title">Virtual Physicality</h3>
                         <p class="case-study__tagline">
-                            [PLACEHOLDER TAGLINE] One-line summary of a comprehensive UX research,
-                            service design, or digital product case study.
+                            Exploring methods of physicalizing virtual surfaces to enhance haptic feedback in
+                            VR experiences &mdash; developing and testing three wearable prototypes that each simulate
+                            touching a surface in a distinct way.
                         </p>
                     </header>
 
                     <div class="case-study__specs">
                         <div>
-                            <span class="spec-label">Role</span>
-                            <span class="spec-value">[Placeholder: UX &amp; Interaction Designer]</span>
+                            <span class="spec-label">Type of Project</span>
+                            <span class="spec-value">Material Exploration</span>
                         </div>
                         <div>
-                            <span class="spec-label">Context</span>
-                            <span class="spec-value">[Placeholder: Malm&ouml; University / Bachelor Project]</span>
+                            <span class="spec-label">Project Length</span>
+                            <span class="spec-value">9 weeks</span>
                         </div>
                         <div>
-                            <span class="spec-label">Timeline</span>
-                            <span class="spec-value">[Placeholder: X Weeks &middot; 202X]</span>
+                            <span class="spec-label">Team Size</span>
+                            <span class="spec-value">Individual</span>
                         </div>
                         <div>
-                            <span class="spec-label">Methods &amp; Tools</span>
-                            <span class="spec-value">[Placeholder: Interviews, Wireframes, Figma]</span>
+                            <span class="spec-label">Approach</span>
+                            <span class="spec-value">Research Through Design &middot; 3 Haptic Prototypes</span>
                         </div>
                     </div>
 
+                    <!-- Exhibition + VR context row -->
                     <div class="case-study__gallery">
-                        <figure class="media-frame media-frame--hero">
-                            <!-- SWAP LATER: <img src="img/ux-project-hero.png" alt="UX project final screens overview"> -->
-                            <div class="placeholder-media">
-                                <span class="placeholder-media__badge">Hero Overview Placeholder</span>
-                                <p class="placeholder-media__title">Final Product / System Overview (16:9)</p>
-                                <p class="placeholder-media__hint">Showcase final screens, device mockups, or the full user journey at a glance.</p>
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/virtual-physicality/exhibition-overview.jpg"
+                                    alt="Joel Helgstrand presenting the three Virtual Physicality haptic prototypes and poster"
+                                    loading="lazy">
                             </div>
+                            <figcaption class="media-caption">
+                                <span>Exhibition presentation &amp; physical haptic prototypes</span>
+                            </figcaption>
                         </figure>
 
                         <figure class="media-frame">
-                            <!-- SWAP LATER: <img src="img/ux-project-research.png" alt="Research synthesis and user flows"> -->
-                            <div class="placeholder-media">
-                                <span class="placeholder-media__badge">Research Placeholder</span>
-                                <p class="placeholder-media__title">Research Synthesis &amp; Architecture (16:10)</p>
-                                <p class="placeholder-media__hint">Include journey maps, affinity diagrams, or early wireframe iterations.</p>
+                            <div class="media-frame__visual">
+                                <img src="img/projects/virtual-physicality/vr-surface-interaction.jpg"
+                                    alt="Virtual reality avatar hand reaching out to touch a virtual wooden pillar"
+                                    loading="lazy">
                             </div>
+                            <figcaption class="media-caption">
+                                <span>Simulating surface resistance inside virtual reality</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- 3 Prototypes side-by-side -->
+                    <div class="case-study__gallery case-study__gallery--three">
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/virtual-physicality/prototype-1-servo-line.jpg"
+                                    alt="Prototype 1: Glove attached to a servo motor and adjustable fishing line mounted on the arm"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Prototype 1: Servo &amp; fishing-line limit</span>
+                            </figcaption>
                         </figure>
 
                         <figure class="media-frame">
-                            <!-- SWAP LATER: <img src="img/ux-project-prototype.png" alt="Interactive prototype and usability test"> -->
-                            <div class="placeholder-media">
-                                <span class="placeholder-media__badge">Validation Placeholder</span>
-                                <p class="placeholder-media__title">High-Fidelity Flows &amp; Testing (16:10)</p>
-                                <p class="placeholder-media__hint">Show before/after improvements, design components, or test findings.</p>
+                            <div class="media-frame__visual">
+                                <img src="img/projects/virtual-physicality/prototype-2-elastics.jpg"
+                                    alt="Prototype 2: Glove linked with elastic rubber bands to a shoulder mount for gradual resistance"
+                                    loading="lazy">
                             </div>
+                            <figcaption class="media-caption">
+                                <span>Prototype 2: Elastic gradual resistance</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/virtual-physicality/prototype-3-palm-pressure.jpg"
+                                    alt="Prototype 3: Custom servo-actuated palm pressure mechanism worn on the hand"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Prototype 3: Servo palm-pressure device</span>
+                            </figcaption>
                         </figure>
                     </div>
 
                     <div class="case-study__story">
                         <div class="story-block">
-                            <h4 class="story-block__heading">01 // Problem &amp; Discovery</h4>
-                            <p>
-                                [PLACEHOLDER] Outline the user need, context, and key insights uncovered
-                                during interviews, observation, or desk research.
-                            </p>
+                            <h4 class="story-block__heading">01 // Three Prototypes</h4>
+                            <ul class="story-list">
+                                <li><strong>Prototype 1:</strong> Used a servo motor and adjustable fishing line attached to a glove to create a physical limit and continuous resistance when pushing against a surface.</li>
+                                <li><strong>Prototype 2:</strong> Used rubber bands and a shoulder mount to test gradual elastic resistance, simulating pushing against something soft.</li>
+                                <li><strong>Prototype 3:</strong> Focused solely on palm pressure using custom servos squeezing a piece of plastic on the palm to test whether pressure alone conveys solidity.</li>
+                            </ul>
                         </div>
+
                         <div class="story-block">
-                            <h4 class="story-block__heading">02 // Exploration &amp; Prototyping</h4>
-                            <p>
-                                [PLACEHOLDER] Explain the information architecture, interaction model, and
-                                iterations that turned research into a tangible solution.
-                            </p>
+                            <h4 class="story-block__heading">02 // Prototype Findings</h4>
+                            <ul class="story-list">
+                                <li><strong>Prototype 1:</strong> Felt solid with slight softness (like a padded wall), though uneven palm pressure made users feel held back rather than stopped.</li>
+                                <li><strong>Prototype 2:</strong> Confirmed elasticity creates a sense of softness &mdash; users compared it to bending a young tree or pushing through an invisible force field.</li>
+                                <li><strong>Prototype 3:</strong> When actuated precisely, palm pressure felt more solid than Prototype 1; inconsistent timing broke the illusion into random squeezing.</li>
+                            </ul>
                         </div>
+
                         <div class="story-block">
-                            <h4 class="story-block__heading">03 // Validation &amp; Impact</h4>
+                            <h4 class="story-block__heading">03 // General Findings &amp; Implications</h4>
+                            <ul class="story-list">
+                                <li><strong>Consistency &amp; Timing:</strong> Reliable mechanical actuation and precise timing are critical for believable haptic feedback.</li>
+                                <li><strong>Visual &amp; Cultural Context:</strong> Pairing tactile sensations with visual confirmation boosts realism, while participants&rsquo; backgrounds shape how materials are interpreted.</li>
+                            </ul>
                             <p>
-                                [PLACEHOLDER] Share usability testing results, concrete improvements, and
-                                reflections on what you'd explore next.
+                                Combining gradual resistance, consistent actuation, and multi-body-part adaptations can
+                                guide more immersive tangible VR interfaces and collaborative virtual environments.
                             </p>
                         </div>
                     </div>
 
                     <footer class="case-study__footer">
-                        <ul class="project-tags" aria-label="Project tags">
-                            <li>UX Research</li>
-                            <li>Interaction Design</li>
-                            <li>Usability Testing</li>
+                        <ul class="project-tags" aria-label="Project keywords">
+                            <li>Virtual Reality</li>
+                            <li>Haptic Feedback</li>
+                            <li>Material Exploration</li>
+                            <li>Research Through Design</li>
+                            <li>Physical Computing</li>
+                            <li>Prototyping</li>
                         </ul>
-                        <div class="case-study__links">
-                            <a class="text-action" href="#contact">[Placeholder: Interactive Prototype &nearr;]</a>
-                        </div>
                     </footer>
                 </article>
 
-                <!-- FUTURE PROJECT SLOT (Delete once you've added your projects) -->
-                <div class="add-project-slot reveal" aria-label="Future project placeholder slot">
-                    <span class="add-slot-icon" aria-hidden="true">+</span>
-                    <h3 class="add-slot-title">[Next Project Slot]</h3>
-                    <p class="add-slot-text">
-                        Duplicate any <code>&lt;article class="case-study"&gt;</code> block in
-                        <code>index.html</code> to publish another full Game, UX, or IxD project here.
+                <!-- =========================================================
+                     PROJECT 04: TETRALAMP
+                     ========================================================= -->
+                <article class="case-study reveal" id="project-04" data-category="ixd">
+                    <header class="case-study__header">
+                        <div class="case-study__eyebrow">
+                            <span class="case-study__num">04</span>
+                            <span class="case-study__category">Tangible Embodied Interaction</span>
+                            <span class="case-study__year">4-Day Sprint</span>
+                        </div>
+                        <h3 class="case-study__title">TetraLamp</h3>
+                        <p class="case-study__tagline">
+                            A dynamic, portable tetrahedron mood lamp developed during a 4-day prototyping
+                            sprint for the Tangible Embodied Interactions course &mdash; controlled through a
+                            playful flip gesture.
+                        </p>
+                    </header>
+
+                    <div class="case-study__specs">
+                        <div>
+                            <span class="spec-label">Type of Project</span>
+                            <span class="spec-value">Prototyping Sprint</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Project Length</span>
+                            <span class="spec-value">4 days</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Team Size</span>
+                            <span class="spec-value">3 people</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Tech &amp; Craft</span>
+                            <span class="spec-value">3D Printing, Microcontrollers, Gyroscopics</span>
+                        </div>
+                    </div>
+
+                    <p class="contributions-note">
+                        <strong>Contributions:</strong> I was personally most focused on the physical design and
+                        technological implementations, though as a short team sprint we did most things collaboratively.
                     </p>
-                </div>
+
+                    <!-- Final lamp + low-fi cardboard prototyping -->
+                    <div class="case-study__gallery">
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/tetralamp/hero-desk-glow.jpg"
+                                    alt="TetraLamp glowing warm amber on a desk next to open sketchbooks"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Final 3D-printed TetraLamp in warm ambient mode</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/tetralamp/living-room-ambient.jpg"
+                                    alt="TetraLamp casting playful purple ambient mood light in a living room"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Playful purple mood-light state in a living room</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/tetralamp/cardboard-prototype-green.jpg"
+                                    alt="Early cardboard tetrahedron prototype testing green LED strip response"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Low-fidelity cardboard &amp; LED form testing</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/tetralamp/cardboard-prototype-red.jpg"
+                                    alt="Cardboard tetrahedron prototype flipped to trigger red LED state"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Testing flip orientation &amp; gyroscopic state switching</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- Color set iteration strip -->
+                    <div class="case-study__gallery case-study__gallery--three">
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/tetralamp/color-set-1-rgb.jpg"
+                                    alt="Color set 1 showing bright primary blue, green, and red RGB tests"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Color Set 1: Initial RGB (felt too toy-like)</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/tetralamp/color-set-2-warm-white.jpg"
+                                    alt="Color set 2 testing cooler whites and warm amber glow"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Color Set 2: Exploring cooler &amp; warm tones</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/tetralamp/color-set-3-final.jpg"
+                                    alt="Color set 3 final palette with two warm orange intensities and playful purple"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Color Set 3: Final warm tones + purple</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="case-study__story">
+                        <div class="story-block">
+                            <h4 class="story-block__heading">01 // Design Process</h4>
+                            <ul class="story-list">
+                                <li><strong>Brainstorming &amp; Form:</strong> Explored playful, portable alternatives to stationary lamps, testing early cube and tetrahedron cardboard models.</li>
+                                <li><strong>Fabrication:</strong> Chose the tetrahedron for ease of manipulation; 3D modelled and printed the final enclosure in thin white plastic for even light diffusion.</li>
+                                <li><strong>Electronics:</strong> Integrated a microcontroller and gyroscopic flip control for responsive lighting states.</li>
+                            </ul>
+                        </div>
+
+                        <div class="story-block">
+                            <h4 class="story-block__heading">02 // User Testing Insights</h4>
+                            <ul class="story-list">
+                                <li><strong>Intuitive &amp; Playful:</strong> Motion-based flip controls felt natural with a short learning curve, encouraging casual fidgeting and play.</li>
+                                <li><strong>Color Iteration:</strong> Initial RGB colors felt toy-like and cooler tones drew mixed reactions, while warmer orange tones resonated strongly &mdash; paired with purple for playful occasional use.</li>
+                                <li><strong>Durability:</strong> Users felt the 3D-printed material was sturdy and reliable.</li>
+                            </ul>
+                        </div>
+
+                        <div class="story-block">
+                            <h4 class="story-block__heading">03 // Outcome</h4>
+                            <p>
+                                TetraLamp delivers an intuitive, portable ambient light refined through iterative
+                                color and weight-balance testing. Operated with a simple flip motion across four
+                                states (three light modes and off), it works equally well on desks, windowsills,
+                                or for casual play.
+                            </p>
+                        </div>
+                    </div>
+
+                    <footer class="case-study__footer">
+                        <ul class="project-tags" aria-label="Project keywords">
+                            <li>Interactive Lamp</li>
+                            <li>Fast Prototyping</li>
+                            <li>Gyroscopics</li>
+                            <li>Mood Lights</li>
+                            <li>Microcontrollers</li>
+                            <li>3D Printing</li>
+                        </ul>
+                    </footer>
+                </article>
+
+                <!-- =========================================================
+                     PROJECT 05: MEDIATED PRESENCE
+                     ========================================================= -->
+                <article class="case-study reveal" id="project-05" data-category="ixd">
+                    <header class="case-study__header">
+                        <div class="case-study__eyebrow">
+                            <span class="case-study__num">05</span>
+                            <span class="case-study__category">Participatory Design &amp; Public Services</span>
+                            <span class="case-study__year">Malm&ouml; City Libraries</span>
+                        </div>
+                        <h3 class="case-study__title">Mediated Presence</h3>
+                        <p class="case-study__tagline">
+                            In collaboration with Malm&ouml; City Libraries, extending library services to
+                            underrepresented community members around Kirseberg Library through participatory
+                            co-design.
+                        </p>
+                    </header>
+
+                    <div class="case-study__specs">
+                        <div>
+                            <span class="spec-label">Type of Project</span>
+                            <span class="spec-value">Participatory Design</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Project Length</span>
+                            <span class="spec-value">6 weeks</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Team Size</span>
+                            <span class="spec-value">5 people</span>
+                        </div>
+                        <div>
+                            <span class="spec-label">Partner</span>
+                            <span class="spec-value">Malm&ouml; City Libraries (Kirseberg Library)</span>
+                        </div>
+                    </div>
+
+                    <p class="contributions-note">
+                        <strong>Contributions:</strong> As one of two Swedish speakers on the team, I was primarily
+                        responsible for communication throughout the Malm&ouml;-based project &mdash; coordinating
+                        with key stakeholders (Drevet and Kirseberg Library) and engaging local residents via
+                        surveys, online outreach, workshops, and interviews.
+                    </p>
+
+                    <div class="case-study__gallery">
+                        <figure class="media-frame media-frame--hero">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/mediated-presence/community-mapping-session.jpg"
+                                    alt="Team and residents gathered around a physical neighborhood map inside Kirseberg Library"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Community mapping &amp; co-design dialogue at Kirseberg Library</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/mediated-presence/neighborhood-scale-model.jpg"
+                                    alt="Architectural scale model of the Sege Park / Kirseberg neighborhood used during stakeholder discussions"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Neighborhood scale model at Drevet, Sege Park</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/mediated-presence/map-pin-exercise.jpg"
+                                    alt="Aerial neighborhood map with colored pins and yellow sticky notes from local residents"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Resident pin-mapping exercise identifying community hubs</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame media-frame--hero">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/mediated-presence/library-workshops.jpg"
+                                    alt="Three views of the cardboard idea box probe, role-playing design game workshop at Kirseberg Library, and workshop role cards"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>In-library idea box probe, role-playing Design Game workshop &amp; prompt cards</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="case-study__gallery case-study__gallery--three">
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/mediated-presence/kirseberg-poster.jpg"
+                                    alt="Community outreach poster in a local Kirseberg shop window reading Vet du vad som händer i Kirseberg?"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Local poster probe in Kirseberg</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/mediated-presence/facebook-outreach-probe.jpg"
+                                    alt="Facebook community group post in Vi som bor på Segevång inviting locals to a survey"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Facebook community outreach probe</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/mediated-presence/kirseberg-library-space.jpg"
+                                    alt="Inside Kirseberg Library with QR survey table stand and visitors at computers"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Fieldwork &amp; QR probe inside Kirseberg Library</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="case-study__story">
+                        <div class="story-block">
+                            <h4 class="story-block__heading">01 // Stakeholder &amp; Outreach Methods</h4>
+                            <ul class="story-list">
+                                <li><strong>Stakeholder Engagement:</strong> Held meetings and walkthroughs with library staff to understand goals, challenges, and the Kirseberg community.</li>
+                                <li><strong>Community Probes:</strong> Tested posters, online surveys, and Facebook posts &mdash; with social media proving the most effective outreach channel.</li>
+                                <li><strong>Local Events:</strong> Attended a community gathering at Drevet in Sege Park to interact directly with residents.</li>
+                            </ul>
+                        </div>
+
+                        <div class="story-block">
+                            <h4 class="story-block__heading">02 // Participatory Workshops</h4>
+                            <ul class="story-list">
+                                <li><strong>Mapping Exercise:</strong> Asked residents to place pins on a neighborhood map to identify community hubs and perceptions of the library&rsquo;s role.</li>
+                                <li><strong>Design Game Workshop:</strong> Hosted a co-design session at Kirseberg Library using role-playing cards to surface diverse perspectives and collaboratively generate service ideas.</li>
+                            </ul>
+                        </div>
+
+                        <div class="story-block">
+                            <h4 class="story-block__heading">03 // Results &amp; Recommendations</h4>
+                            <ul class="story-list">
+                                <li><strong>Social Media Strategy:</strong> Actionable recommendations and reusable templates to strengthen online presence and engagement.</li>
+                                <li><strong>Beyond Books:</strong> Proposals for gatherings and community events covering non-book activities to meet broader societal needs.</li>
+                                <li><strong>Ongoing Co-Creation:</strong> Guidance on how staff can keep involving local residents to evolve services together.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <footer class="case-study__footer">
+                        <ul class="project-tags" aria-label="Project keywords">
+                            <li>Participatory Design</li>
+                            <li>Community Engagement</li>
+                            <li>Workshops</li>
+                            <li>Public Services</li>
+                            <li>Library</li>
+                            <li>Co-Design</li>
+                        </ul>
+                    </footer>
+                </article>
+
+                <!-- =========================================================
+                     PROJECT 06: MISCELLANEOUS CREATIVE PROJECTS
+                     ========================================================= -->
+                <article class="case-study reveal" id="project-06" data-category="creative">
+                    <header class="case-study__header">
+                        <div class="case-study__eyebrow">
+                            <span class="case-study__num">06</span>
+                            <span class="case-study__category">Visual Art, Graphic Design, Video &amp; 3D</span>
+                            <span class="case-study__year">Creative Archive</span>
+                        </div>
+                        <h3 class="case-study__title">Miscellaneous Creative Projects</h3>
+                        <p class="case-study__tagline">
+                            A selection of personal visual explorations across 3D modelling and animation in
+                            Blender, Photoshop &amp; InDesign graphic work, traditional charcoal &amp; acrylic
+                            painting, and video editing.
+                        </p>
+                    </header>
+
+                    <div class="creative-grid">
+                        <!-- Blender 3D Modelling & Animation (Side-by-side pair) -->
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/creative/blender-3d-foliage.jpg"
+                                    alt="3D foliage canopy and sky rendered in Blender"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>3D modelling &amp; animation project created in Blender</span>
+                                <a class="media-caption__link" href="https://www.youtube.com/watch?v=QEEDTuk7az8" target="_blank" rel="noopener noreferrer">
+                                    Watch on YouTube &nearr;
+                                </a>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/creative/blender-3d-pendulum.jpg"
+                                    alt="3D brass mechanical pendulum sculpture lit dramatically in Blender"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Blender 3D lighting &amp; mechanical prop render</span>
+                                <a class="media-caption__link" href="https://www.youtube.com/watch?v=QEEDTuk7az8" target="_blank" rel="noopener noreferrer">
+                                    Video &nearr;
+                                </a>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Book Cover Design -->
+                        <figure class="media-frame media-frame--wide">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/creative/harry-potter-book-cover.jpg"
+                                    alt="Custom full-wrap book cover for Harry Potter and the Prisoner of Azkaban designed in Photoshop and InDesign"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Custom book cover designed in Photoshop &amp; InDesign</span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Classical Painting Edit -->
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/creative/classical-painting-edit.jpg"
+                                    alt="Photoshop edit of Liberty Leading the People reimagined with lightsabers"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Photoshop edit of a classical painting</span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Charcoal & Acrylic -->
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/creative/charcoal-acrylic-hand.jpg"
+                                    alt="Charcoal drawing of a hand intertwined with bright red acrylic painted threads on paper"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Charcoal &amp; acrylic paint on paper</span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Photoshop Collage -->
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/creative/photoshop-collage.jpg"
+                                    alt="Three-panel surreal Photoshop collage transitioning from daytime sky to sunset ship to starry lighthouse with flying whales"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Photoshop collage</span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Digital Painting -->
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/creative/digital-painting.jpg"
+                                    alt="Stylized nighttime Japanese street digital painting created in Photoshop"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Digital painting in Photoshop</span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Original Photography Edit -->
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/creative/photography-edit.jpg"
+                                    alt="Surreal Photoshop levitation edit of original outdoor photography"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Photoshop edit of original photography</span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Parody Poster -->
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/creative/sune-parody-poster.jpg"
+                                    alt="Comedic Photoshop movie poster parody combining Sune with Dune"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Quick Photoshop parody poster made for comedic purposes</span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Video: Agoraphobic -->
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/creative/agoraphobic-music-video.jpg"
+                                    alt="Still from fan music video for Agoraphobic by Corpse"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Agoraphobic by Corpse &mdash; Fan music video (Group project)</span>
+                                <a class="media-caption__link" href="https://youtu.be/PyZl5OSpcGQ" target="_blank" rel="noopener noreferrer">
+                                    Watch &nearr;
+                                </a>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Video: Sarek National Park -->
+                        <figure class="media-frame">
+                            <div class="media-frame__visual">
+                                <img src="img/projects/creative/sarek-national-park.jpg"
+                                    alt="Red tent overlooking mountains and lake in Sarek National Park"
+                                    loading="lazy">
+                            </div>
+                            <figcaption class="media-caption">
+                                <span>Sarek &mdash; Du gamla, du fria (Own footage from Sarek National Park)</span>
+                                <a class="media-caption__link" href="https://youtu.be/sGZ-Puyi0Ck" target="_blank" rel="noopener noreferrer">
+                                    Watch &nearr;
+                                </a>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <footer class="case-study__footer">
+                        <ul class="project-tags" aria-label="Creative tools and mediums">
+                            <li>Blender 3D</li>
+                            <li>Photoshop</li>
+                            <li>InDesign</li>
+                            <li>Digital Painting</li>
+                            <li>Charcoal &amp; Acrylic</li>
+                            <li>Video Production</li>
+                        </ul>
+                        <div class="case-study__links">
+                            <a class="text-action" href="https://www.youtube.com/watch?v=QEEDTuk7az8" target="_blank" rel="noopener noreferrer">
+                                Blender Animation &nearr;
+                            </a>
+                            <a class="text-action" href="https://youtu.be/PyZl5OSpcGQ" target="_blank" rel="noopener noreferrer">
+                                Fan Music Video &nearr;
+                            </a>
+                            <a class="text-action" href="https://youtu.be/sGZ-Puyi0Ck" target="_blank" rel="noopener noreferrer">
+                                Sarek Footage &nearr;
+                            </a>
+                        </div>
+                    </footer>
+                </article>
 
             </div>
         </section>

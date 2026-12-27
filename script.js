@@ -113,7 +113,7 @@ function initPortfolioFilters() {
     const updateCount = (visibleCount) => {
         if (!countLabel) return;
         const noun = visibleCount === 1 ? "project" : "projects";
-        countLabel.textContent = `Showing ${visibleCount} of ${totalCount} placeholder ${noun}`;
+        countLabel.textContent = `Showing ${visibleCount} of ${totalCount} ${noun}`;
     };
 
     filterButtons.forEach((button) => {
